@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Passacaglia 20H">
-<title>Passacaglia｜20 小時鋼琴大師課總覽</title>
+<title>Passacaglia｜20 小時鋼琴大師課總覽（V1+V2 完整 16 小節）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -96,8 +96,20 @@ h1, h2, h3, .serif { font-family: 'Noto Serif TC', Georgia, serif; }
   border-radius: 12px; padding: 14px; margin: 12px 0;
 }
 .score-wrap svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
-.note-hit { cursor: pointer; transition: opacity 0.15s; }
-.note-hit:hover { opacity: 0.65; }
+.note-hit { cursor: pointer; transition: opacity 0.12s; }
+.note-hit:hover { opacity: 0.72; }
+.note-glow { opacity: 0; transition: opacity 0.08s ease; pointer-events: none; }
+.note-hit.playing .note-glow { opacity: 1; }
+.note-hit.playing .note-head { fill: #D97706 !important; stroke: #7C2332 !important; stroke-width: 2.2 !important; }
+.note-hit.playing .note-stem { stroke: #7C2332 !important; stroke-width: 2.2 !important; }
+.note-hit.playing .note-label { fill: #7C2332 !important; font-weight: 800 !important; font-size: 11px !important; }
+.playhead-line { stroke: #B47B38; stroke-width: 2.2; stroke-opacity: 0.75; pointer-events: none; transition: opacity 0.12s; }
+.live-cue {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--burgundy); color: #fff; padding: 4px 12px; border-radius: 999px;
+  font-size: 0.86rem; font-weight: 700; min-height: 28px;
+}
+.live-cue:empty { display: none; }
 .checklist-card {
   background: var(--paper); border: 1px solid var(--border); border-radius: 16px;
   padding: 22px; box-shadow: var(--shadow); margin-top: 24px;
@@ -131,7 +143,7 @@ h1, h2, h3, .serif { font-family: 'Noto Serif TC', Georgia, serif; }
 .grad-banner.unlocked { display: block; }
 @media print {
   body { background: #fff !important; color: #000 !important; }
-  .top-nav, .controls-card, .tabs, .audio-banner, .no-print, .sandbox-note { display: none !important; }
+  .top-nav, .controls-card, .tabs, .audio-banner, .no-print, .sandbox-note, .playhead-line { display: none !important; }
   .stage-panel, .stage-panel.hidden { display: block !important; box-shadow: none !important; border: 1px solid #ccc !important; page-break-inside: avoid; margin-bottom: 18px; }
   .hero, .checklist-card { box-shadow: none !important; border: 1px solid #ccc !important; }
   @page { size: A4 portrait; margin: 12mm; }
@@ -153,7 +165,7 @@ h1, h2, h3, .serif { font-family: 'Noto Serif TC', Georgia, serif; }
 </head>
 <body>
 <nav class="top-nav">
-  <div class="serif" style="font-weight:700;font-size:1.05rem;">🎹 Passacaglia 20 小時鋼琴大師課</div>
+  <div class="serif" style="font-weight:700;font-size:1.05rem;">🎹 Passacaglia 20 小時鋼琴大師課（V1+V2）</div>
   <div class="nav-links">
     <a href="passacaglia_hours_1_8.html">第 1–8 小時</a>
     <a href="passacaglia_hours_9_18.html">第 9–18 小時</a>
@@ -165,8 +177,8 @@ h1, h2, h3, .serif { font-family: 'Noto Serif TC', Georgia, serif; }
   <section class="hero">
     <span class="badge">喬許・考夫曼《首要 20 小時》× 朗朗大師課教學法</span>
     <h1>Passacaglia（帕薩卡利亞舞曲）</h1>
-    <p>Handel-Halvorsen｜A 小調・4/4 拍・完整原譜 8 小節核心變奏（Am – Dm – G – C – F – Dm – E – Am）</p>
-    <p style="margin-top:8px;color:#7C2332;font-weight:600;">專為成人學習者設計：44 次 × 25 分鐘番茄鐘，從手腕放鬆到音樂廳三角鋼琴原速演繹。</p>
+    <p>Handel-Halvorsen｜A 小調・4/4 拍・完整收錄 <strong>Variation #1（m.1–8）＋ Variation #2（m.9–16）</strong>共 16 小節原譜</p>
+    <p style="margin-top:8px;color:#7C2332;font-weight:600;">專為成人學習者設計：44 次 × 25 分鐘番茄鐘，支援同步聲部觸鍵亮燈與真實三角鋼琴音源。</p>
   </section>
 
   <section class="controls-card">
@@ -185,7 +197,7 @@ h1, h2, h3, .serif { font-family: 'Noto Serif TC', Georgia, serif; }
       <div>
         <span class="badge">階段一｜第 1–8 小時</span>
         <h3>左右手分練與骨架建立</h3>
-        <p>從左手 1-5-8 和弦骨架出發，拆解右手歌唱主旋律，再進入完整原譜音型，徹底消除雙手打結。</p>
+        <p>完整 16 小節（V1＋V2）拆解：左手 1-5-8 骨架與原譜、右手旋律骨架與完整連音符槓原譜。</p>
         <div style="font-size:0.86rem;font-weight:600;" id="s1Text">進度：0 / 16 次</div>
         <div class="progress-bar"><div id="s1Fill" class="progress-fill"></div></div>
       </div>
@@ -196,7 +208,7 @@ h1, h2, h3, .serif { font-family: 'Noto Serif TC', Georgia, serif; }
       <div>
         <span class="badge">階段二｜第 9–18 小時</span>
         <h3>雙手合奏、踏板與表情</h3>
-        <p>大譜表垂直拍點對齊、第 7–8 小節終止式特訓循環、音後踩踏板（Syncopated Pedaling）與 Voicing 聲部層次。</p>
+        <p>16 小節雙手大譜表、同步觸鍵亮燈、V1／V2 分段與終止式特訓循環、音後踩踏板與 Voicing 聲部層次。</p>
         <div style="font-size:0.86rem;font-weight:600;" id="s2Text">進度：0 / 24 次</div>
         <div class="progress-bar"><div id="s2Fill" class="progress-fill"></div></div>
       </div>
@@ -207,7 +219,7 @@ h1, h2, h3, .serif { font-family: 'Noto Serif TC', Georgia, serif; }
       <div>
         <span class="badge">階段三｜第 19–20 小時</span>
         <h3>音樂會原速與舞台演繹</h3>
-        <p>96 BPM 原速流暢度、長樂句呼吸弧線、彈性速度（Rubato）、盲彈純淨原譜與 20 小時畢業檢核。</p>
+        <p>完整串聯 Variation #1 → Variation #2 原速 96 BPM 演繹、Rubato 彈性速度、盲彈純淨原譜與畢業檢核。</p>
         <div style="font-size:0.86rem;font-weight:600;" id="s3Text">進度：0 / 4 次</div>
         <div class="progress-bar"><div id="s3Fill" class="progress-fill"></div></div>
       </div>
@@ -219,8 +231,8 @@ h1, h2, h3, .serif { font-family: 'Noto Serif TC', Georgia, serif; }
     <h2 style="margin-top:0;font-size:1.25rem;">📱 免費上架與 iPad 原生 App 使用指南</h2>
     <ol style="padding-left:20px;margin:10px 0;">
       <li>將全套 4 個檔案（<code>index.html</code>、<code>passacaglia_hours_1_8.html</code>、<code>passacaglia_hours_9_18.html</code>、<code>passacaglia_hours_19_20.html</code>）放在同一個資料夾。</li>
-      <li>上傳至 <strong>GitHub Pages</strong>（建立公開 Repo → Upload files → Settings → Pages 啟用）或直接拖曳資料夾至 <strong>Netlify Drop</strong>，即可獲得專屬網址。</li>
-      <li>在 <strong>iPad Safari</strong> 開啟網址，點選右上角「分享」→「<strong>加入主畫面</strong>」，即可像原生鋼琴 App 一樣全螢幕放在譜架上練習！</li>
+      <li>上傳至 <strong>GitHub Pages</strong> 或直接拖曳資料夾至 <strong>Netlify Drop</strong>，即可獲得專屬網址。</li>
+      <li>在 <strong>iPad Safari</strong> 開啟網址，點選「分享」→「<strong>加入主畫面</strong>」，即可全螢幕放在譜架上練習！</li>
     </ol>
     <div style="margin-top:14px;">
       <button class="btn btn-gold no-print" onclick="downloadSelf('index.html')">⬇ 下載本首頁 index.html</button>
@@ -255,7 +267,7 @@ function refreshDashboard() {
   else if (total < 16) msg.textContent = '太棒了！你正在建立最穩固的左右手肌肉記憶，慢就是快，保持呼吸！';
   else if (total < 40) msg.textContent = '雙手已經開始對話了！專注於傾聽右手歌唱的旋律，讓左手像溫柔的大提琴托住它。';
   else if (total < 44) msg.textContent = '距離 20 小時音樂會演出只差最後幾步！享受每一次踏板共鳴與音樂呼吸。';
-  else msg.textContent = '🏆 恭喜完成 20 小時 Passacaglia 大師課！你已擁有站上舞台自信演繹的實力！';
+  else msg.textContent = '🏆 恭喜完成 20 小時 Passacaglia（V1+V2）大師課！你已擁有站上舞台自信演繹的實力！';
 }
 function downloadSelf(filename) {
   const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;

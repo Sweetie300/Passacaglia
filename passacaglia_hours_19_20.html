@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>第 19–20 小時｜Passacaglia 音樂會原速與舞台演繹</title>
+<title>第 19–20 小時｜Passacaglia（V1+V2）音樂會原速演繹</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
@@ -158,8 +158,8 @@ h1, h2, h3, .serif { font-family: 'Noto Serif TC', Georgia, serif; }
 <main class="container">
   <section class="hero">
     <span class="badge">最終階段｜第 19–20 小時（4 次 × 25 分鐘畢業衝刺）</span>
-    <h1>Passacaglia：音樂會原速與舞台演繹</h1>
-    <p>完全依照原譜 8 小節演出，具備同步雙手觸鍵亮燈標示、音樂會彈性速度（Rubato）與結尾溫暖滾奏終止和弦。</p>
+    <h1>Passacaglia：音樂會原速與舞台演繹（V1 + V2 完整 16 小節）</h1>
+    <p>完整串聯 Variation #1 → Variation #2 共 16 小節原譜，具備同步觸鍵亮燈、彈性速度（Rubato）與結尾溫暖滾奏終止和弦。</p>
   </section>
 
   <div class="audio-banner">
@@ -169,7 +169,7 @@ h1, h2, h3, .serif { font-family: 'Noto Serif TC', Georgia, serif; }
 
   <section class="controls-card">
     <div class="control-row">
-      <button class="btn btn-primary" id="playBtn" onclick="togglePlay()">▶ 音樂會原速演繹</button>
+      <button class="btn btn-primary" id="playBtn" onclick="togglePlay()">▶ 音樂會原速演繹（全 16 小節）</button>
       <button class="btn" onclick="stopPlay()">⏹ 停止</button>
       <button class="btn" id="loopBtn" onclick="toggleLoop()">🔁 循環：關</button>
       <button class="btn active" id="rubatoBtn" onclick="toggleRubato()">🎼 音樂會彈性速度（Rubato）：開</button>
@@ -203,7 +203,7 @@ h1, h2, h3, .serif { font-family: 'Noto Serif TC', Georgia, serif; }
 
   <div id="gradBanner" class="grad-banner">
     <h2 style="margin:0 0 6px;">🏆 20 小時畢業成就解鎖！</h2>
-    <p style="margin:0;">恭喜你完成了 44 次專注練習，用雙手把 Passacaglia 彈成了屬於自己的音樂會作品！</p>
+    <p style="margin:0;">恭喜你完成了 44 次專注練習，用雙手完整演繹了 Passacaglia（V1 + V2）16 小節音樂會作品！</p>
   </div>
 
   <section class="checklist-card">
@@ -220,7 +220,7 @@ h1, h2, h3, .serif { font-family: 'Noto Serif TC', Georgia, serif; }
 </main>
 
 <script>
-const SCORE = {"title": "Passacaglia（帕薩卡利亞舞曲）", "subtitle": "Handel-Halvorsen｜A 小調・4/4 拍・原譜 8 小節核心變奏", "slug": "passacaglia", "targetBpm": 96, "startBpm": 56, "measures": [{"num": 1, "chord": "Am", "dynamic": "mp", "breath": "↓ 落", "lh_skel": [{"n": "A2", "d": 2, "f": "5"}, {"n": "E3", "d": 2, "f": "2"}], "lh_full": [{"n": "A2", "d": 1, "f": "5"}, {"n": "E3", "d": 1, "f": "2"}, {"n": "A3", "d": 2, "f": "1"}], "rh_skel": [{"n": "C6", "d": 1, "f": "5"}, {"n": "F5", "d": 1, "f": "2"}, {"n": "G5", "d": 1, "f": "3"}, {"n": "A5", "d": 1, "f": "4"}], "rh_full": [{"n": "C6", "d": 0.5, "f": "5", "mel": true}, {"n": "E5", "d": 0.5, "f": "1"}, {"n": "F5", "d": 0.5, "f": "2", "mel": true}, {"n": "E5", "d": 0.5, "f": "1"}, {"n": "G5", "d": 0.5, "f": "3", "mel": true}, {"n": "E5", "d": 0.5, "f": "1"}, {"n": "A5", "d": 0.5, "f": "4", "mel": true}, {"n": "E5", "d": 0.5, "f": "1"}]}, {"num": 2, "chord": "Dm", "dynamic": "mp", "breath": "↗ 提", "lh_skel": [{"n": "D2", "d": 2, "f": "5"}, {"n": "A2", "d": 2, "f": "2"}], "lh_full": [{"n": "D2", "d": 1, "f": "5"}, {"n": "A2", "d": 1, "f": "2"}, {"n": "D3", "d": 2, "f": "1"}], "rh_skel": [{"n": "A5", "d": 1, "f": "2"}, {"n": "B5", "d": 1, "f": "3"}, {"n": "C6", "d": 1, "f": "4"}, {"n": "D6", "d": 1, "f": "5"}], "rh_full": [{"n": "A5", "d": 0.5, "f": "2", "mel": true}, {"n": "F5", "d": 0.5, "f": "1"}, {"n": "B5", "d": 0.5, "f": "3", "mel": true}, {"n": "F5", "d": 0.5, "f": "1"}, {"n": "C6", "d": 0.5, "f": "4", "mel": true}, {"n": "F5", "d": 0.5, "f": "1"}, {"n": "D6", "d": 0.5, "f": "5", "mel": true}, {"n": "F5", "d": 0.5, "f": "1"}]}, {"num": 3, "chord": "G", "dynamic": "cresc.", "breath": "↓ 落", "lh_skel": [{"n": "G2", "d": 2, "f": "5"}, {"n": "D3", "d": 2, "f": "2"}], "lh_full": [{"n": "G2", "d": 1, "f": "5"}, {"n": "D3", "d": 1, "f": "2"}, {"n": "G3", "d": 2, "f": "1"}], "rh_skel": [{"n": "B5", "d": 1, "f": "5"}, {"n": "E5", "d": 1, "f": "2"}, {"n": "F5", "d": 1, "f": "3"}, {"n": "G5", "d": 1, "f": "4"}], "rh_full": [{"n": "B5", "d": 0.5, "f": "5", "mel": true}, {"n": "D5", "d": 0.5, "f": "1"}, {"n": "E5", "d": 0.5, "f": "2", "mel": true}, {"n": "D5", "d": 0.5, "f": "1"}, {"n": "F5", "d": 0.5, "f": "3", "mel": true}, {"n": "D5", "d": 0.5, "f": "1"}, {"n": "G5", "d": 0.5, "f": "4", "mel": true}, {"n": "D5", "d": 0.5, "f": "1"}]}, {"num": 4, "chord": "C", "dynamic": "mf", "breath": "↗ 提", "lh_skel": [{"n": "C2", "d": 2, "f": "5"}, {"n": "G2", "d": 2, "f": "2"}], "lh_full": [{"n": "C2", "d": 1, "f": "5"}, {"n": "G2", "d": 1, "f": "2"}, {"n": "C3", "d": 2, "f": "1"}], "rh_skel": [{"n": "G5", "d": 1, "f": "2"}, {"n": "A5", "d": 1, "f": "3"}, {"n": "B5", "d": 1, "f": "4"}, {"n": "C6", "d": 1, "f": "5"}], "rh_full": [{"n": "G5", "d": 0.5, "f": "2", "mel": true}, {"n": "E5", "d": 0.5, "f": "1"}, {"n": "A5", "d": 0.5, "f": "3", "mel": true}, {"n": "E5", "d": 0.5, "f": "1"}, {"n": "B5", "d": 0.5, "f": "4", "mel": true}, {"n": "E5", "d": 0.5, "f": "1"}, {"n": "C6", "d": 0.5, "f": "5", "mel": true}, {"n": "E5", "d": 0.5, "f": "1"}]}, {"num": 5, "chord": "F", "dynamic": "mf", "breath": "↓ 落", "lh_skel": [{"n": "F2", "d": 2, "f": "5"}, {"n": "C3", "d": 2, "f": "2"}], "lh_full": [{"n": "F2", "d": 1, "f": "5"}, {"n": "C3", "d": 1, "f": "2"}, {"n": "F3", "d": 2, "f": "1"}], "rh_skel": [{"n": "A5", "d": 1, "f": "5"}, {"n": "D5", "d": 1, "f": "2"}, {"n": "E5", "d": 1, "f": "3"}, {"n": "F5", "d": 1, "f": "4"}], "rh_full": [{"n": "A5", "d": 0.5, "f": "5", "mel": true}, {"n": "C5", "d": 0.5, "f": "1"}, {"n": "D5", "d": 0.5, "f": "2", "mel": true}, {"n": "C5", "d": 0.5, "f": "1"}, {"n": "E5", "d": 0.5, "f": "3", "mel": true}, {"n": "C5", "d": 0.5, "f": "1"}, {"n": "F5", "d": 0.5, "f": "4", "mel": true}, {"n": "C5", "d": 0.5, "f": "1"}]}, {"num": 6, "chord": "Dm", "dynamic": "f", "breath": "↗ 提", "climax": true, "lh_skel": [{"n": "D2", "d": 2, "f": "5"}, {"n": "A2", "d": 2, "f": "2"}], "lh_full": [{"n": "D2", "d": 1, "f": "5"}, {"n": "A2", "d": 1, "f": "2"}, {"n": "D3", "d": 2, "f": "1"}], "rh_skel": [{"n": "F5", "d": 1, "f": "2"}, {"n": "G5", "d": 1, "f": "3"}, {"n": "A5", "d": 1, "f": "4"}, {"n": "B5", "d": 1, "f": "5"}], "rh_full": [{"n": "F5", "d": 0.5, "f": "2", "mel": true}, {"n": "D5", "d": 0.5, "f": "1"}, {"n": "G5", "d": 0.5, "f": "3", "mel": true}, {"n": "D5", "d": 0.5, "f": "1"}, {"n": "A5", "d": 0.5, "f": "4", "mel": true}, {"n": "D5", "d": 0.5, "f": "1"}, {"n": "B5", "d": 0.5, "f": "5", "mel": true}, {"n": "D5", "d": 0.5, "f": "1"}]}, {"num": 7, "chord": "E", "dynamic": "dim.", "breath": "↓ 落", "hard": true, "climax": true, "lh_skel": [{"n": "E2", "d": 2, "f": "5"}, {"n": "B2", "d": 2, "f": "2"}], "lh_full": [{"n": "E2", "d": 1, "f": "5"}, {"n": "B2", "d": 1, "f": "2"}, {"n": "E3", "d": 2, "f": "1"}], "rh_skel": [{"n": "A5", "d": 2, "f": "4"}, {"n": "G#5", "d": 1.5, "f": "3"}, {"n": "A5", "d": 0.5, "f": "4"}], "rh_full": [{"n": "A5", "d": 2, "f": "4", "mel": true}, {"n": "G#5", "d": 1.5, "f": "3", "mel": true}, {"n": "A5", "d": 0.5, "f": "4", "mel": true}]}, {"num": 8, "chord": "Am", "dynamic": "p / rit.", "breath": "↗ 提", "hard": true, "lh_skel": [{"n": "A2", "d": 2, "f": "5"}, {"n": "E3", "d": 2, "f": "2"}], "lh_full": [{"n": "A2", "d": 1, "f": "5"}, {"n": "E3", "d": 1, "f": "2"}, {"n": "A3", "d": 2, "f": "1"}], "rh_skel": [{"n": "A5", "d": 4, "f": "4"}], "rh_full": [{"n": "A5", "d": 4, "f": "4", "mel": true}]}]};
+const SCORE = {"title": "Passacaglia（帕薩卡利亞舞曲）", "subtitle": "Handel-Halvorsen｜A 小調・4/4 拍・Variation #1 + #2 完整 16 小節", "slug": "passacaglia", "targetBpm": 96, "startBpm": 56, "measures": [{"num": 1, "var": 1, "chord": "Am", "dynamic": "mp", "breath": "↓ 落", "lh_skel": [{"n": "A2", "d": 2, "f": "5"}, {"n": "E3", "d": 2, "f": "2"}], "lh_full": [{"n": "A2", "d": 1, "f": "5"}, {"n": "E3", "d": 1, "f": "2"}, {"n": "A3", "d": 2, "f": "1"}], "rh_skel": [{"n": "C5", "d": 1, "f": "1"}, {"n": "B5", "d": 1, "f": "4"}, {"n": "A5", "d": 1, "f": "3"}, {"n": "G5", "d": 1, "f": "2"}], "rh_full": [{"n": "C5", "d": 0.5, "f": "1", "mel": true}, {"n": "C6", "d": 0.5, "f": "5"}, {"n": "B5", "d": 0.5, "f": "4", "mel": true}, {"n": "C6", "d": 0.5, "f": "5"}, {"n": "A5", "d": 0.5, "f": "3", "mel": true}, {"n": "C6", "d": 0.5, "f": "5"}, {"n": "G5", "d": 0.5, "f": "2", "mel": true}, {"n": "C6", "d": 0.5, "f": "5"}]}, {"num": 2, "var": 1, "chord": "Dm", "dynamic": "mp", "breath": "↗ 提", "lh_skel": [{"n": "D2", "d": 2, "f": "5"}, {"n": "A2", "d": 2, "f": "2"}], "lh_full": [{"n": "D2", "d": 1, "f": "5"}, {"n": "A2", "d": 1, "f": "2"}, {"n": "D3", "d": 2, "f": "1"}], "rh_skel": [{"n": "F5", "d": 1, "f": "2"}, {"n": "E5", "d": 1, "f": "1"}, {"n": "D5", "d": 1, "f": "1"}, {"n": "C5", "d": 1, "f": "1"}], "rh_full": [{"n": "F5", "d": 0.5, "f": "2", "mel": true}, {"n": "C6", "d": 0.5, "f": "5"}, {"n": "E5", "d": 0.5, "f": "1", "mel": true}, {"n": "C6", "d": 0.5, "f": "5"}, {"n": "D5", "d": 0.5, "f": "1", "mel": true}, {"n": "C6", "d": 0.5, "f": "5"}, {"n": "C5", "d": 0.5, "f": "1", "mel": true}, {"n": "C6", "d": 0.5, "f": "5"}]}, {"num": 3, "var": 1, "chord": "G", "dynamic": "cresc.", "breath": "↓ 落", "lh_skel": [{"n": "G2", "d": 2, "f": "5"}, {"n": "D3", "d": 2, "f": "2"}], "lh_full": [{"n": "G2", "d": 1, "f": "5"}, {"n": "D3", "d": 1, "f": "2"}, {"n": "G3", "d": 2, "f": "1"}], "rh_skel": [{"n": "B4", "d": 1, "f": "1"}, {"n": "A5", "d": 1, "f": "4"}, {"n": "G5", "d": 1, "f": "3"}, {"n": "F5", "d": 1, "f": "2"}], "rh_full": [{"n": "B4", "d": 0.5, "f": "1", "mel": true}, {"n": "B5", "d": 0.5, "f": "5"}, {"n": "A5", "d": 0.5, "f": "4", "mel": true}, {"n": "B5", "d": 0.5, "f": "5"}, {"n": "G5", "d": 0.5, "f": "3", "mel": true}, {"n": "B5", "d": 0.5, "f": "5"}, {"n": "F5", "d": 0.5, "f": "2", "mel": true}, {"n": "B5", "d": 0.5, "f": "5"}]}, {"num": 4, "var": 1, "chord": "C", "dynamic": "mf", "breath": "↗ 提", "lh_skel": [{"n": "C2", "d": 2, "f": "5"}, {"n": "G2", "d": 2, "f": "2"}], "lh_full": [{"n": "C2", "d": 1, "f": "5"}, {"n": "G2", "d": 1, "f": "2"}, {"n": "C3", "d": 2, "f": "1"}], "rh_skel": [{"n": "E5", "d": 1, "f": "2"}, {"n": "D5", "d": 1, "f": "1"}, {"n": "C5", "d": 1, "f": "1"}, {"n": "B4", "d": 1, "f": "1"}], "rh_full": [{"n": "E5", "d": 0.5, "f": "2", "mel": true}, {"n": "B5", "d": 0.5, "f": "5"}, {"n": "D5", "d": 0.5, "f": "1", "mel": true}, {"n": "B5", "d": 0.5, "f": "5"}, {"n": "C5", "d": 0.5, "f": "1", "mel": true}, {"n": "B5", "d": 0.5, "f": "5"}, {"n": "B4", "d": 0.5, "f": "1", "mel": true}, {"n": "B5", "d": 0.5, "f": "5"}]}, {"num": 5, "var": 1, "chord": "F", "dynamic": "mf", "breath": "↓ 落", "lh_skel": [{"n": "F2", "d": 2, "f": "5"}, {"n": "C3", "d": 2, "f": "2"}], "lh_full": [{"n": "F2", "d": 1, "f": "5"}, {"n": "C3", "d": 1, "f": "2"}, {"n": "F3", "d": 2, "f": "1"}], "rh_skel": [{"n": "A4", "d": 1, "f": "1"}, {"n": "G5", "d": 1, "f": "4"}, {"n": "F5", "d": 1, "f": "3"}, {"n": "E5", "d": 1, "f": "2"}], "rh_full": [{"n": "A4", "d": 0.5, "f": "1", "mel": true}, {"n": "A5", "d": 0.5, "f": "5"}, {"n": "G5", "d": 0.5, "f": "4", "mel": true}, {"n": "A5", "d": 0.5, "f": "5"}, {"n": "F5", "d": 0.5, "f": "3", "mel": true}, {"n": "A5", "d": 0.5, "f": "5"}, {"n": "E5", "d": 0.5, "f": "2", "mel": true}, {"n": "A5", "d": 0.5, "f": "5"}]}, {"num": 6, "var": 1, "chord": "Dm", "dynamic": "f", "breath": "↗ 提", "climax": true, "lh_skel": [{"n": "D2", "d": 2, "f": "5"}, {"n": "A2", "d": 2, "f": "2"}], "lh_full": [{"n": "D2", "d": 1, "f": "5"}, {"n": "A2", "d": 1, "f": "2"}, {"n": "D3", "d": 2, "f": "1"}], "rh_skel": [{"n": "D5", "d": 1, "f": "2"}, {"n": "C5", "d": 1, "f": "1"}, {"n": "B4", "d": 1, "f": "1"}, {"n": "A4", "d": 1, "f": "1"}], "rh_full": [{"n": "D5", "d": 0.5, "f": "2", "mel": true}, {"n": "A5", "d": 0.5, "f": "5"}, {"n": "C5", "d": 0.5, "f": "1", "mel": true}, {"n": "A5", "d": 0.5, "f": "5"}, {"n": "B4", "d": 0.5, "f": "1", "mel": true}, {"n": "A5", "d": 0.5, "f": "5"}, {"n": "A4", "d": 0.5, "f": "1", "mel": true}, {"n": "A5", "d": 0.5, "f": "5"}]}, {"num": 7, "var": 1, "chord": "E", "dynamic": "dim.", "breath": "↓ 落", "hard": true, "climax": true, "lh_skel": [{"n": "E2", "d": 2, "f": "5"}, {"n": "B2", "d": 2, "f": "2"}], "lh_full": [{"n": "E2", "d": 1, "f": "5"}, {"n": "B2", "d": 1, "f": "2"}, {"n": "E3", "d": 2, "f": "1"}], "rh_skel": [{"n": "A5", "d": 2, "f": "4"}, {"n": "G#5", "d": 1.5, "f": "3"}, {"n": "A5", "d": 0.5, "f": "4"}], "rh_full": [{"n": "A5", "d": 2, "f": "4", "mel": true}, {"n": "G#5", "d": 1.5, "f": "3", "mel": true}, {"n": "A5", "d": 0.5, "f": "4", "mel": true}]}, {"num": 8, "var": 1, "chord": "Am", "dynamic": "mp", "breath": "↗ 提", "hard": true, "lh_skel": [{"n": "A2", "d": 2, "f": "5"}, {"n": "E3", "d": 2, "f": "2"}], "lh_full": [{"n": "A2", "d": 1, "f": "5"}, {"n": "E3", "d": 1, "f": "2"}, {"n": "A3", "d": 2, "f": "1"}], "rh_skel": [{"n": "A5", "d": 4, "f": "4"}], "rh_full": [{"n": "A5", "d": 4, "f": "4", "mel": true}]}, {"num": 9, "var": 2, "chord": "Am", "dynamic": "mp", "breath": "↓ 落", "lh_skel": [{"n": "A2", "d": 2, "f": "5"}, {"n": "E3", "d": 2, "f": "2"}], "lh_full": [{"n": "A2", "d": 1, "f": "5"}, {"n": "E3", "d": 1, "f": "2"}, {"n": "A3", "d": 2, "f": "1"}], "rh_skel": [{"n": "C6", "d": 1, "f": "5"}, {"n": "F5", "d": 1, "f": "2"}, {"n": "G5", "d": 1, "f": "3"}, {"n": "A5", "d": 1, "f": "4"}], "rh_full": [{"n": "C6", "d": 0.5, "f": "5", "mel": true}, {"n": "E5", "d": 0.5, "f": "1"}, {"n": "F5", "d": 0.5, "f": "2", "mel": true}, {"n": "E5", "d": 0.5, "f": "1"}, {"n": "G5", "d": 0.5, "f": "3", "mel": true}, {"n": "E5", "d": 0.5, "f": "1"}, {"n": "A5", "d": 0.5, "f": "4", "mel": true}, {"n": "E5", "d": 0.5, "f": "1"}]}, {"num": 10, "var": 2, "chord": "Dm", "dynamic": "mp", "breath": "↗ 提", "lh_skel": [{"n": "D2", "d": 2, "f": "5"}, {"n": "A2", "d": 2, "f": "2"}], "lh_full": [{"n": "D2", "d": 1, "f": "5"}, {"n": "A2", "d": 1, "f": "2"}, {"n": "D3", "d": 2, "f": "1"}], "rh_skel": [{"n": "A5", "d": 1, "f": "2"}, {"n": "B5", "d": 1, "f": "3"}, {"n": "C6", "d": 1, "f": "4"}, {"n": "D6", "d": 1, "f": "5"}], "rh_full": [{"n": "A5", "d": 0.5, "f": "2", "mel": true}, {"n": "F5", "d": 0.5, "f": "1"}, {"n": "B5", "d": 0.5, "f": "3", "mel": true}, {"n": "F5", "d": 0.5, "f": "1"}, {"n": "C6", "d": 0.5, "f": "4", "mel": true}, {"n": "F5", "d": 0.5, "f": "1"}, {"n": "D6", "d": 0.5, "f": "5", "mel": true}, {"n": "F5", "d": 0.5, "f": "1"}]}, {"num": 11, "var": 2, "chord": "G", "dynamic": "cresc.", "breath": "↓ 落", "lh_skel": [{"n": "G2", "d": 2, "f": "5"}, {"n": "D3", "d": 2, "f": "2"}], "lh_full": [{"n": "G2", "d": 1, "f": "5"}, {"n": "D3", "d": 1, "f": "2"}, {"n": "G3", "d": 2, "f": "1"}], "rh_skel": [{"n": "B5", "d": 1, "f": "5"}, {"n": "E5", "d": 1, "f": "2"}, {"n": "F5", "d": 1, "f": "3"}, {"n": "G5", "d": 1, "f": "4"}], "rh_full": [{"n": "B5", "d": 0.5, "f": "5", "mel": true}, {"n": "D5", "d": 0.5, "f": "1"}, {"n": "E5", "d": 0.5, "f": "2", "mel": true}, {"n": "D5", "d": 0.5, "f": "1"}, {"n": "F5", "d": 0.5, "f": "3", "mel": true}, {"n": "D5", "d": 0.5, "f": "1"}, {"n": "G5", "d": 0.5, "f": "4", "mel": true}, {"n": "D5", "d": 0.5, "f": "1"}]}, {"num": 12, "var": 2, "chord": "C", "dynamic": "mf", "breath": "↗ 提", "lh_skel": [{"n": "C2", "d": 2, "f": "5"}, {"n": "G2", "d": 2, "f": "2"}], "lh_full": [{"n": "C2", "d": 1, "f": "5"}, {"n": "G2", "d": 1, "f": "2"}, {"n": "C3", "d": 2, "f": "1"}], "rh_skel": [{"n": "G5", "d": 1, "f": "2"}, {"n": "A5", "d": 1, "f": "3"}, {"n": "B5", "d": 1, "f": "4"}, {"n": "C6", "d": 1, "f": "5"}], "rh_full": [{"n": "G5", "d": 0.5, "f": "2", "mel": true}, {"n": "E5", "d": 0.5, "f": "1"}, {"n": "A5", "d": 0.5, "f": "3", "mel": true}, {"n": "E5", "d": 0.5, "f": "1"}, {"n": "B5", "d": 0.5, "f": "4", "mel": true}, {"n": "E5", "d": 0.5, "f": "1"}, {"n": "C6", "d": 0.5, "f": "5", "mel": true}, {"n": "E5", "d": 0.5, "f": "1"}]}, {"num": 13, "var": 2, "chord": "F", "dynamic": "mf", "breath": "↓ 落", "lh_skel": [{"n": "F2", "d": 2, "f": "5"}, {"n": "C3", "d": 2, "f": "2"}], "lh_full": [{"n": "F2", "d": 1, "f": "5"}, {"n": "C3", "d": 1, "f": "2"}, {"n": "F3", "d": 2, "f": "1"}], "rh_skel": [{"n": "A5", "d": 1, "f": "5"}, {"n": "D5", "d": 1, "f": "2"}, {"n": "E5", "d": 1, "f": "3"}, {"n": "F5", "d": 1, "f": "4"}], "rh_full": [{"n": "A5", "d": 0.5, "f": "5", "mel": true}, {"n": "C5", "d": 0.5, "f": "1"}, {"n": "D5", "d": 0.5, "f": "2", "mel": true}, {"n": "C5", "d": 0.5, "f": "1"}, {"n": "E5", "d": 0.5, "f": "3", "mel": true}, {"n": "C5", "d": 0.5, "f": "1"}, {"n": "F5", "d": 0.5, "f": "4", "mel": true}, {"n": "C5", "d": 0.5, "f": "1"}]}, {"num": 14, "var": 2, "chord": "Dm", "dynamic": "f", "breath": "↗ 提", "climax": true, "lh_skel": [{"n": "D2", "d": 2, "f": "5"}, {"n": "A2", "d": 2, "f": "2"}], "lh_full": [{"n": "D2", "d": 1, "f": "5"}, {"n": "A2", "d": 1, "f": "2"}, {"n": "D3", "d": 2, "f": "1"}], "rh_skel": [{"n": "F5", "d": 1, "f": "2"}, {"n": "G5", "d": 1, "f": "3"}, {"n": "A5", "d": 1, "f": "4"}, {"n": "B5", "d": 1, "f": "5"}], "rh_full": [{"n": "F5", "d": 0.5, "f": "2", "mel": true}, {"n": "D5", "d": 0.5, "f": "1"}, {"n": "G5", "d": 0.5, "f": "3", "mel": true}, {"n": "D5", "d": 0.5, "f": "1"}, {"n": "A5", "d": 0.5, "f": "4", "mel": true}, {"n": "D5", "d": 0.5, "f": "1"}, {"n": "B5", "d": 0.5, "f": "5", "mel": true}, {"n": "D5", "d": 0.5, "f": "1"}]}, {"num": 15, "var": 2, "chord": "E", "dynamic": "dim.", "breath": "↓ 落", "hard": true, "climax": true, "lh_skel": [{"n": "E2", "d": 2, "f": "5"}, {"n": "B2", "d": 2, "f": "2"}], "lh_full": [{"n": "E2", "d": 1, "f": "5"}, {"n": "B2", "d": 1, "f": "2"}, {"n": "E3", "d": 2, "f": "1"}], "rh_skel": [{"n": "A5", "d": 2, "f": "4"}, {"n": "G#5", "d": 1.5, "f": "3"}, {"n": "A5", "d": 0.5, "f": "4"}], "rh_full": [{"n": "A5", "d": 2, "f": "4", "mel": true}, {"n": "G#5", "d": 1.5, "f": "3", "mel": true}, {"n": "A5", "d": 0.5, "f": "4", "mel": true}]}, {"num": 16, "var": 2, "chord": "Am", "dynamic": "p / rit.", "breath": "↗ 提", "hard": true, "lh_skel": [{"n": "A2", "d": 2, "f": "5"}, {"n": "E3", "d": 2, "f": "2"}], "lh_full": [{"n": "A2", "d": 1, "f": "5"}, {"n": "E3", "d": 1, "f": "2"}, {"n": "A3", "d": 2, "f": "1"}], "rh_skel": [{"n": "A5", "d": 4, "f": "4"}], "rh_full": [{"n": "A5", "d": 4, "f": "4", "mel": true}]}]};
 
 const PianoEngine = (() => {
   let sampler = null, fallback = null, eq = null, reverb = null, limiter = null, metro = null;
@@ -351,7 +351,7 @@ function renderLedgerLines(x, y, topY) {
   return out;
 }
 function drawNote(x, y, noteObj, clef, topY, opts) {
-  const { showNames, showFingers, highlightMel, playId } = opts;
+  const { showNames, showFingers, highlightMel, playId, beamY } = opts;
   const isWhole = noteObj.d >= 4;
   const isHalf = noteObj.d >= 2 && noteObj.d < 4;
   const isDotted = Math.abs(noteObj.d - 1.5) < 0.01;
@@ -359,34 +359,70 @@ function drawNote(x, y, noteObj, clef, topY, opts) {
   const color = (highlightMel && noteObj.mel) ? '#7C2332' : '#1E1B18';
   const fill = (isWhole || isHalf) ? '#FFFDF9' : color;
   let s = `<g class="note-hit" data-note="${noteObj.n}" data-pid="${playId || ''}" data-x="${x}" data-topy="${topY}" onclick="auditionNote('${noteObj.n}', '${playId || ''}')">`;
-  s += `<circle class="note-glow" cx="${x}" cy="${y}" r="12" fill="#F59E0B" fill-opacity="0.32" stroke="#D97706" stroke-width="1.5"/>`;
+  s += `<circle class="note-glow" cx="${x}" cy="${y}" r="11" fill="#F59E0B" fill-opacity="0.32" stroke="#D97706" stroke-width="1.5"/>`;
   s += renderLedgerLines(x, y, topY);
   if (noteObj.n.includes('#')) {
-    s += `<text x="${x-15}" y="${y+4}" font-size="14" fill="${color}" font-weight="700">♯</text>`;
+    s += `<text x="${x-14}" y="${y+4}" font-size="14" fill="${color}" font-weight="700">♯</text>`;
   }
-  s += `<ellipse class="note-head" cx="${x}" cy="${y}" rx="5.6" ry="4.1" transform="rotate(-18 ${x} ${y})" fill="${fill}" stroke="${color}" stroke-width="1.6"/>`;
+  s += `<ellipse class="note-head" cx="${x}" cy="${y}" rx="5.3" ry="3.9" transform="rotate(-18 ${x} ${y})" fill="${fill}" stroke="${color}" stroke-width="1.55"/>`;
   if (isDotted) {
-    s += `<circle cx="${x+9.5}" cy="${y-1}" r="2.1" fill="${color}"/>`;
+    s += `<circle cx="${x+9}" cy="${y-1}" r="2" fill="${color}"/>`;
   }
   if (!isWhole) {
-    const stemDown = y <= topY + 20;
-    const sx = stemDown ? x - 5 : x + 5;
-    const sy2 = stemDown ? y + 26 : y - 26;
-    s += `<line class="note-stem" x1="${sx}" y1="${y}" x2="${sx}" y2="${sy2}" stroke="${color}" stroke-width="1.4"/>`;
-    if (isEighth && !opts.beamed) {
-      const fy = stemDown ? sy2 - 8 : sy2 + 8;
-      s += `<path class="note-stem" d="M ${sx} ${sy2} Q ${sx+9} ${fy} ${sx+4} ${stemDown ? sy2-15 : sy2+15}" fill="none" stroke="${color}" stroke-width="1.5"/>`;
+    if (beamY !== undefined) {
+      const sx = x - 4.8;
+      s += `<line class="note-stem" x1="${sx}" y1="${y}" x2="${sx}" y2="${beamY}" stroke="${color}" stroke-width="1.35"/>`;
+    } else {
+      const stemDown = y <= topY + 20;
+      const sx = stemDown ? x - 4.8 : x + 4.8;
+      const sy2 = stemDown ? y + 25 : y - 25;
+      s += `<line class="note-stem" x1="${sx}" y1="${y}" x2="${sx}" y2="${sy2}" stroke="${color}" stroke-width="1.35"/>`;
+      if (isEighth) {
+        const fy = stemDown ? sy2 - 8 : sy2 + 8;
+        s += `<path class="note-stem" d="M ${sx} ${sy2} Q ${sx+9} ${fy} ${sx+4} ${stemDown ? sy2-14 : sy2+14}" fill="none" stroke="${color}" stroke-width="1.5"/>`;
+      }
     }
   }
   if (showFingers && noteObj.f) {
-    const fy = clef === 'treble' ? topY - 26 : topY + 62;
-    s += `<text class="note-label" x="${x}" y="${fy}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B47B38">${noteObj.f}</text>`;
+    const fy = clef === 'treble' ? topY - 29 : topY + 62;
+    s += `<text class="note-label" x="${x}" y="${fy}" text-anchor="middle" font-size="10" font-weight="700" fill="#B47B38">${noteObj.f}</text>`;
   }
   if (showNames) {
-    const ny = clef === 'treble' ? topY - 14 : topY + 74;
-    s += `<text class="note-label" x="${x}" y="${ny}" text-anchor="middle" font-size="9.5" fill="#5C5349">${noteObj.n.replace(/\d/,'')}</text>`;
+    const ny = clef === 'treble' ? topY - 17 : topY + 74;
+    s += `<text class="note-label" x="${x}" y="${ny}" text-anchor="middle" font-size="9" fill="#5C5349">${noteObj.n.replace(/\d/,'')}</text>`;
   }
   s += `</g>`;
+  return s;
+}
+
+function drawMeasureNotes(notes, mx, mW, clef, topY, pidPrefix, opts) {
+  let s = '';
+  const allEighths = notes.length === 8 && notes.every(n => Math.abs(n.d - 0.5) < 0.01);
+  if (allEighths && clef === 'treble') {
+    for (let g = 0; g < 2; g++) {
+      const grp = notes.slice(g*4, g*4 + 4);
+      const xs = [], ys = [];
+      grp.forEach((nt, i) => {
+        const idx = g*4 + i;
+        xs.push(mx + 18 + (idx * 0.5 / 4) * (mW - 26));
+        ys.push(noteToY(nt.n, clef, topY));
+      });
+      const beamY = Math.max(...ys, topY + 26) + 18;
+      grp.forEach((nt, i) => {
+        const idx = g*4 + i;
+        s += drawNote(xs[i], ys[i], nt, clef, topY, { ...opts, playId: `${pidPrefix}-${idx}`, beamY });
+      });
+      s += `<line x1="${xs[0]-5.2}" y1="${beamY}" x2="${xs[3]-4.4}" y2="${beamY}" stroke="#1E1B18" stroke-width="3.6" stroke-linecap="butt"/>`;
+    }
+    return s;
+  }
+  let off = 0;
+  notes.forEach((nt, idx) => {
+    const nx = mx + 18 + (off / 4) * (mW - 26);
+    const ny = noteToY(nt.n, clef, topY);
+    s += drawNote(nx, ny, nt, clef, topY, { ...opts, playId: `${pidPrefix}-${idx}` });
+    off += nt.d;
+  });
   return s;
 }
 
@@ -440,18 +476,18 @@ function auditionNote(n, pid) {
 
 const STAGES = [
   { title: "階段一（第 19 小時前半）：《原速流暢度與呼吸彈性（Rubato）》", slurs: true,
-     tip: "把 8 小節看成兩句 4 小節的長呼吸（m.1–4 推進、m.5–8 登峰並溫柔收束），開啟 Rubato 感受高潮微寬與結尾自然漸慢。" },
+     tip: "將 16 小節視為兩段對話：Variation #1 溫柔訴說（m.1–8），Variation #2 層層推進至高潮（m.9–16），開啟 Rubato 感受自然呼吸。" },
   { title: "階段二（第 19 小時後半）：《三角鋼琴音色雕塑與踏板共鳴》", sculpt: true,
-     tip: "酒紅色音符為右手歌唱主旋律，暖金底色為第 6–7 小節情感高潮。想像史坦威大鋼琴在音樂廳裡溫潤迴盪的共鳴。" },
+     tip: "酒紅色音符為右手歌唱主旋律，暖金底色為 m.6–7 與 m.14–15 情感高潮。享受音樂廳三角鋼琴的溫潤共鳴。" },
   { title: "階段三（第 20 小時畢業演出）：《舞台實戰與盲彈檢核》", cleanDefault: true,
-     tip: "點擊「一鍵切換純淨音樂會原譜」關閉音名與指法，深呼吸 3 秒，從頭到尾不中斷彈完，享受結尾溫暖的主和弦滾奏收尾！" }
+     tip: "點擊「一鍵切換純淨音樂會原譜」關閉音名與指法，深呼吸 3 秒，從 Variation #1 一口氣彈完 Variation #2，以溫暖主和弦滾奏收尾！" }
 ];
 
 const RECITAL_ITEMS = [
   "上台前深呼吸 3 秒，確認肩膀與手腕完全放鬆不聳肩",
-  "左手 1-5-8 伴奏如大提琴般平穩托住，不搶右手風采",
-  "第 6–7 小節高潮處做出自然漸強與微幅 Rubato 呼吸",
-  "第 7 小節 G♯5 導音接第 8 小節 A5 終止式乾淨無雜音",
+  "左手 1-5-8 伴奏全程如大提琴般平穩托住，不搶右手風采",
+  "Variation #1（m.8）銜接 Variation #2（m.9）不猶豫、不斷拍",
+  "m.7 與 m.15 的 G♯5 導音終止式乾淨無雜音，結尾自然漸慢",
   "即使彈錯一個音也不停下來重彈，保持音樂流動直到最後一拍"
 ];
 
@@ -462,10 +498,13 @@ const REC_KEY = 'passacaglia_19_20h_recital_v1';
 function buildConcertSVG(stageIdx) {
   const st = STAGES[stageIdx];
   const hideAid = cleanMode || (st.cleanDefault && currentTab === 2);
-  const W = 940, sysH = 210, H = sysH * 4 + 20, mW = 415, startX = 78;
+  const W = 940, sysH = 215, H = sysH * 8 + 20, mW = 415, startX = 78;
   let svg = `<svg viewBox="0 0 ${W} ${H}" data-grand="1" xmlns="http://www.w3.org/2000/svg">`;
-  for (let row = 0; row < 4; row++) {
-    const tY = row * sysH + 54, bY = tY + 86;
+  for (let row = 0; row < 8; row++) {
+    const tY = row * sysH + 56, bY = tY + 88;
+    if (row === 0 || row === 4) {
+      svg += `<text x="24" y="${tY - 38}" font-size="13.5" font-weight="700" fill="#B47B38">★ Variation #${row===0?1:2}（m.${row===0?'1–8':'9–16'}）</text>`;
+    }
     svg += `<line x1="26" y1="${tY}" x2="26" y2="${bY+40}" stroke="#1E1B18" stroke-width="3"/>`;
     for (let i = 0; i < 5; i++) {
       svg += `<line x1="26" y1="${tY+i*10}" x2="${W-20}" y2="${tY+i*10}" stroke="#2C2620" stroke-width="1.1"/>`;
@@ -473,33 +512,21 @@ function buildConcertSVG(stageIdx) {
     }
     svg += `<text x="32" y="${tY+33}" font-size="44">𝄞</text><text x="32" y="${bY+30}" font-size="34">𝄢</text>`;
     if (st.slurs) {
-      svg += `<path d="M ${startX+15} ${tY-28} Q ${startX+mW} ${tY-52} ${startX+mW*2-18} ${tY-28}" fill="none" stroke="#B47B38" stroke-width="2" stroke-dasharray="6,3"/>`;
+      svg += `<path d="M ${startX+15} ${tY-28} Q ${startX+mW} ${tY-50} ${startX+mW*2-18} ${tY-28}" fill="none" stroke="#B47B38" stroke-width="2" stroke-dasharray="6,3"/>`;
     }
     for (let c = 0; c < 2; c++) {
       const m = SCORE.measures[row*2 + c];
       const mx = startX + c * mW;
       if (st.sculpt && m.climax) {
-        svg += `<rect x="${mx-4}" y="${tY-34}" width="${mW+4}" height="182" rx="8" fill="#F7EDDA" fill-opacity="0.7"/>`;
+        svg += `<rect x="${mx-4}" y="${tY-34}" width="${mW+4}" height="184" rx="8" fill="#F7EDDA" fill-opacity="0.7"/>`;
       }
-      svg += `<line x1="${mx+mW}" y1="${tY}" x2="${mx+mW}" y2="${bY+40}" stroke="#1E1B18" stroke-width="${m.num===8?3:1.2}"/>`;
-      svg += `<text x="${mx+10}" y="${tY+64}" font-size="13" font-weight="700" fill="#7C2332">m.${m.num} ${m.chord}</text>`;
+      svg += `<line x1="${mx+mW}" y1="${tY}" x2="${mx+mW}" y2="${bY+40}" stroke="#1E1B18" stroke-width="${(m.num===8||m.num===16)?3:1.2}"/>`;
+      svg += `<text x="${mx+10}" y="${tY+68}" font-size="13" font-weight="700" fill="#7C2332">m.${m.num} ${m.chord}</text>`;
       if (st.sculpt) {
-        svg += `<text x="${mx+90}" y="${tY+64}" font-size="12.5" font-style="italic" font-weight="700" fill="#B47B38">${m.dynamic}</text>`;
+        svg += `<text x="${mx+90}" y="${tY+68}" font-size="12.5" font-style="italic" font-weight="700" fill="#B47B38">${m.dynamic}</text>`;
       }
-      let rhOff = 0;
-      m.rh_full.forEach((nt, idx) => {
-        const nx = mx + 24 + (rhOff / 4) * (mW - 38);
-        const pid = `s${stageIdx}-m${m.num}-rh-${idx}`;
-        svg += drawNote(nx, noteToY(nt.n, 'treble', tY), nt, 'treble', tY, { showNames: !hideAid, showFingers: !hideAid, highlightMel: !!st.sculpt, playId: pid });
-        rhOff += nt.d;
-      });
-      let lhOff = 0;
-      m.lh_full.forEach((nt, idx) => {
-        const nx = mx + 24 + (lhOff / 4) * (mW - 38);
-        const pid = `s${stageIdx}-m${m.num}-lh-${idx}`;
-        svg += drawNote(nx, noteToY(nt.n, 'bass', bY), nt, 'bass', bY, { showNames: !hideAid, showFingers: !hideAid, playId: pid });
-        lhOff += nt.d;
-      });
+      svg += drawMeasureNotes(m.rh_full, mx, mW, 'treble', tY, `s${stageIdx}-m${m.num}-rh`, { showNames: !hideAid, showFingers: !hideAid, highlightMel: !!st.sculpt });
+      svg += drawMeasureNotes(m.lh_full, mx, mW, 'bass', bY, `s${stageIdx}-m${m.num}-lh`, { showNames: !hideAid, showFingers: !hideAid });
     }
   }
   svg += `<line class="playhead-line" x1="0" y1="0" x2="0" y2="0" opacity="0"/>`;
@@ -533,7 +560,7 @@ async function togglePlay() {
   const baseSpb = 60 / bpm;
   let curTime = 0.1;
   SCORE.measures.forEach(m => {
-    const stretch = rubatoOn ? (m.num === 6 ? 1.06 : m.num === 7 ? 1.15 : m.num === 8 ? 1.28 : 1.0) : 1.0;
+    const stretch = rubatoOn ? (m.num === 7 ? 1.08 : m.num === 14 ? 1.06 : m.num === 15 ? 1.15 : m.num === 16 ? 1.28 : 1.0) : 1.0;
     const spb = baseSpb * stretch;
     let rhOff = 0;
     m.rh_full.forEach((nt, idx) => {
@@ -546,7 +573,7 @@ async function togglePlay() {
         Tone.Draw.schedule(() => {
           flashNoteById(pid, dur * 920, true);
           const cue = document.getElementById('liveCue');
-          if (cue) cue.textContent = `演出中 m.${m.num} ${m.chord}｜右手：${nt.n}`;
+          if (cue) cue.textContent = `演出中 V${m.var} m.${m.num} ${m.chord}｜右手：${nt.n}`;
         }, time);
       }, Math.max(0, curTime + rhOff * spb + hum));
       rhOff += nt.d;
@@ -583,7 +610,7 @@ async function togglePlay() {
 function stopPlay() {
   Tone.Transport.stop(); Tone.Transport.cancel(); isPlaying = false;
   clearAllHighlights();
-  document.getElementById('playBtn').textContent = '▶ 音樂會原速演繹';
+  document.getElementById('playBtn').textContent = '▶ 音樂會原速演繹（全 16 小節）';
 }
 
 function initChecklists() {
