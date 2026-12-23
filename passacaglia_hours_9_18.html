@@ -93,8 +93,20 @@ h1, h2, h3, .serif { font-family: 'Noto Serif TC', Georgia, serif; }
   border-radius: 12px; padding: 14px; margin: 12px 0;
 }
 .score-wrap svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
-.note-hit { cursor: pointer; transition: opacity 0.15s; }
-.note-hit:hover { opacity: 0.65; }
+.note-hit { cursor: pointer; transition: opacity 0.12s; }
+.note-hit:hover { opacity: 0.72; }
+.note-glow { opacity: 0; transition: opacity 0.08s ease; pointer-events: none; }
+.note-hit.playing .note-glow { opacity: 1; }
+.note-hit.playing .note-head { fill: #D97706 !important; stroke: #7C2332 !important; stroke-width: 2.2 !important; }
+.note-hit.playing .note-stem { stroke: #7C2332 !important; stroke-width: 2.2 !important; }
+.note-hit.playing .note-label { fill: #7C2332 !important; font-weight: 800 !important; font-size: 11px !important; }
+.playhead-line { stroke: #B47B38; stroke-width: 2.2; stroke-opacity: 0.75; pointer-events: none; transition: opacity 0.12s; }
+.live-cue {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--burgundy); color: #fff; padding: 4px 12px; border-radius: 999px;
+  font-size: 0.86rem; font-weight: 700; min-height: 28px;
+}
+.live-cue:empty { display: none; }
 .checklist-card {
   background: var(--paper); border: 1px solid var(--border); border-radius: 16px;
   padding: 22px; box-shadow: var(--shadow); margin-top: 24px;
@@ -128,7 +140,7 @@ h1, h2, h3, .serif { font-family: 'Noto Serif TC', Georgia, serif; }
 .grad-banner.unlocked { display: block; }
 @media print {
   body { background: #fff !important; color: #000 !important; }
-  .top-nav, .controls-card, .tabs, .audio-banner, .no-print, .sandbox-note { display: none !important; }
+  .top-nav, .controls-card, .tabs, .audio-banner, .no-print, .sandbox-note, .playhead-line { display: none !important; }
   .stage-panel, .stage-panel.hidden { display: block !important; box-shadow: none !important; border: 1px solid #ccc !important; page-break-inside: avoid; margin-bottom: 18px; }
   .hero, .checklist-card { box-shadow: none !important; border: 1px solid #ccc !important; }
   @page { size: A4 portrait; margin: 12mm; }
@@ -148,12 +160,12 @@ h1, h2, h3, .serif { font-family: 'Noto Serif TC', Georgia, serif; }
   <section class="hero">
     <span class="badge">階段二｜第 9–18 小時（24 次 × 25 分鐘）</span>
     <h1>Passacaglia：雙手合奏、踏板與音樂表現力</h1>
-    <p>高清晰雙手大譜表（Grand Staff）＋ 垂直拍點對齊 ＋ 第 7–8 小節終止式特訓循環 ＋ 音後踩踏板教學。</p>
+    <p>高清晰雙手大譜表（Grand Staff）＋ 同步聲部觸鍵亮燈提示 ＋ 垂直時間游標 ＋ 第 7–8 小節終止式特訓循環。</p>
   </section>
 
   <div class="audio-banner">
     <span id="audioStatus">⏳ 正在載入 Salamander Concert Grand Piano 音樂廳三角鋼琴音源...</span>
-    <span id="countInText" style="font-weight:700;color:var(--burgundy);"></span>
+    <span id="liveCue" class="live-cue"></span>
   </div>
 
   <section class="controls-card">
@@ -228,7 +240,7 @@ const SCORE = {"title": "Passacaglia（帕薩卡利亞舞曲）", "subtitle": "H
 
 const PianoEngine = (() => {
   let sampler = null, fallback = null, eq = null, reverb = null, limiter = null, metro = null;
-  let mode = 'loading'; // 'salamander' | 'fallback' | 'loading'
+  let mode = 'loading';
   let sustainOn = true;
   let reverbWet = 0.28;
 
@@ -339,10 +351,9 @@ function noteToDiatonic(n) {
   return parseInt(m[3], 10) * 7 + NOTE_STEP[m[1]];
 }
 function noteToY(n, clef, topY) {
-  // Treble top line F5 = 5*7+3 = 38; Bass top line A3 = 3*7+5 = 26
   const ref = clef === 'treble' ? 38 : 26;
   const diff = ref - noteToDiatonic(n);
-  return topY + diff * 5; // 10px per staff space
+  return topY + diff * 5;
 }
 function renderLedgerLines(x, y, topY) {
   let out = '';
@@ -363,12 +374,13 @@ function drawNote(x, y, noteObj, clef, topY, opts) {
   const isEighth = noteObj.d <= 0.5;
   const color = (highlightMel && noteObj.mel) ? '#7C2332' : '#1E1B18';
   const fill = (isWhole || isHalf) ? '#FFFDF9' : color;
-  let s = `<g class="note-hit" data-note="${noteObj.n}" data-pid="${playId || ''}" onclick="auditionNote('${noteObj.n}')">`;
+  let s = `<g class="note-hit" data-note="${noteObj.n}" data-pid="${playId || ''}" data-x="${x}" data-topy="${topY}" onclick="auditionNote('${noteObj.n}', '${playId || ''}')">`;
+  s += `<circle class="note-glow" cx="${x}" cy="${y}" r="12" fill="#F59E0B" fill-opacity="0.32" stroke="#D97706" stroke-width="1.5"/>`;
   s += renderLedgerLines(x, y, topY);
   if (noteObj.n.includes('#')) {
     s += `<text x="${x-15}" y="${y+4}" font-size="14" fill="${color}" font-weight="700">♯</text>`;
   }
-  s += `<ellipse cx="${x}" cy="${y}" rx="5.6" ry="4.1" transform="rotate(-18 ${x} ${y})" fill="${fill}" stroke="${color}" stroke-width="1.6"/>`;
+  s += `<ellipse class="note-head" cx="${x}" cy="${y}" rx="5.6" ry="4.1" transform="rotate(-18 ${x} ${y})" fill="${fill}" stroke="${color}" stroke-width="1.6"/>`;
   if (isDotted) {
     s += `<circle cx="${x+9.5}" cy="${y-1}" r="2.1" fill="${color}"/>`;
   }
@@ -376,31 +388,75 @@ function drawNote(x, y, noteObj, clef, topY, opts) {
     const stemDown = y <= topY + 20;
     const sx = stemDown ? x - 5 : x + 5;
     const sy2 = stemDown ? y + 26 : y - 26;
-    s += `<line x1="${sx}" y1="${y}" x2="${sx}" y2="${sy2}" stroke="${color}" stroke-width="1.4"/>`;
+    s += `<line class="note-stem" x1="${sx}" y1="${y}" x2="${sx}" y2="${sy2}" stroke="${color}" stroke-width="1.4"/>`;
     if (isEighth && !opts.beamed) {
       const fy = stemDown ? sy2 - 8 : sy2 + 8;
-      s += `<path d="M ${sx} ${sy2} Q ${sx+9} ${fy} ${sx+4} ${stemDown ? sy2-15 : sy2+15}" fill="none" stroke="${color}" stroke-width="1.5"/>`;
+      s += `<path class="note-stem" d="M ${sx} ${sy2} Q ${sx+9} ${fy} ${sx+4} ${stemDown ? sy2-15 : sy2+15}" fill="none" stroke="${color}" stroke-width="1.5"/>`;
     }
   }
   if (showFingers && noteObj.f) {
     const fy = clef === 'treble' ? topY - 26 : topY + 62;
-    s += `<text x="${x}" y="${fy}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B47B38">${noteObj.f}</text>`;
+    s += `<text class="note-label" x="${x}" y="${fy}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B47B38">${noteObj.f}</text>`;
   }
   if (showNames) {
     const ny = clef === 'treble' ? topY - 14 : topY + 74;
-    s += `<text x="${x}" y="${ny}" text-anchor="middle" font-size="9.5" fill="#5C5349">${noteObj.n.replace(/\d/,'')}</text>`;
+    s += `<text class="note-label" x="${x}" y="${ny}" text-anchor="middle" font-size="9.5" fill="#5C5349">${noteObj.n.replace(/\d/,'')}</text>`;
   }
   s += `</g>`;
   return s;
 }
-function auditionNote(n) {
-  PianoEngine.ensureReady().then(() => PianoEngine.playNote(n, 0.8, Tone.now(), 0.8));
+
+const activeTimers = new Map();
+function flashNoteById(pid, durMs, movePlayhead = true) {
+  if (!pid) return;
+  const el = document.querySelector(`[data-pid="${pid}"]`);
+  if (!el) return;
+  el.classList.add('playing');
+  if (activeTimers.has(pid)) clearTimeout(activeTimers.get(pid));
+  const t = setTimeout(() => {
+    el.classList.remove('playing');
+    activeTimers.delete(pid);
+  }, Math.max(160, durMs));
+  activeTimers.set(pid, t);
+
+  if (movePlayhead) {
+    const svg = el.closest('svg');
+    const ph = svg ? svg.querySelector('.playhead-line') : null;
+    if (ph) {
+      const nx = parseFloat(el.getAttribute('data-x'));
+      const ty = parseFloat(el.getAttribute('data-topy'));
+      const isGrand = svg.getAttribute('data-grand') === '1';
+      const y1 = isGrand ? ty - 18 : ty - 14;
+      const y2 = isGrand ? ty + 148 : ty + 54;
+      ph.setAttribute('x1', nx);
+      ph.setAttribute('x2', nx);
+      ph.setAttribute('y1', y1);
+      ph.setAttribute('y2', y2);
+      ph.setAttribute('opacity', '1');
+    }
+  }
+}
+
+function clearAllHighlights() {
+  activeTimers.forEach(t => clearTimeout(t));
+  activeTimers.clear();
+  document.querySelectorAll('.note-hit.playing').forEach(el => el.classList.remove('playing'));
+  document.querySelectorAll('.playhead-line').forEach(ph => ph.setAttribute('opacity', '0'));
+  const cue = document.getElementById('liveCue');
+  if (cue) cue.textContent = '';
+}
+
+function auditionNote(n, pid) {
+  PianoEngine.ensureReady().then(() => {
+    PianoEngine.playNote(n, 0.8, Tone.now(), 0.8);
+    if (pid) flashNoteById(pid, 450, false);
+  });
 }
 
 
 const STAGES = [
   { title: "階段一（第 9–10 小時）：《雙手骨架對位起跑》", lhKey: "lh_skel", rhKey: "rh_full", grid: true,
-     tip: "左手先彈二分音符骨架，右手彈完整原譜。看著垂直拍點虛線（1 & 2 & 3 & 4 &），讓雙手在第 1 拍與第 3 拍穩穩相遇！" },
+     tip: "左手先彈二分音符骨架，右手彈完整原譜。看著垂直拍點虛線（1 & 2 & 3 & 4 &）與同步亮燈游標，讓雙手在第 1 拍與第 3 拍穩穩相遇！" },
   { title: "階段二（第 11–12 小時）：《原譜雙手慢速對位》", lhKey: "lh_full", rhKey: "rh_full", highlightHard: true,
      tip: "完整原譜合奏！酒紅色虛線框標出第 7–8 小節終止式（E → Am），右手附點四分音符 G♯5 接八分音符 A5，建議開啟「難點特訓」慢速循環。" },
   { title: "階段三（第 13–14 小時）：《流暢串連與延音踏板》", lhKey: "lh_full", rhKey: "rh_full", pedal: true,
@@ -416,7 +472,7 @@ const CHECK_KEY = 'passacaglia_9_18h_checklist_v1';
 function buildGrandStaffSVG(stageIdx) {
   const st = STAGES[stageIdx];
   const W = 940, sysH = 220, H = sysH * 4 + 20, mW = 415, startX = 78;
-  let svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" data-grand="1" xmlns="http://www.w3.org/2000/svg">`;
   for (let row = 0; row < 4; row++) {
     const tY = row * sysH + 55;
     const bY = tY + 90;
@@ -457,19 +513,22 @@ function buildGrandStaffSVG(stageIdx) {
         svg += `<text x="${mx+mW-22}" y="${bY+69}" font-size="14" fill="#7C2332">✳</text>`;
       }
       let rhOff = 0;
-      m[st.rhKey].forEach(nt => {
+      m[st.rhKey].forEach((nt, idx) => {
         const nx = mx + 24 + (rhOff / 4) * (mW - 38);
-        svg += drawNote(nx, noteToY(nt.n, 'treble', tY), nt, 'treble', tY, { showNames, showFingers, highlightMel: st.expr });
+        const pid = `s${stageIdx}-m${m.num}-rh-${idx}`;
+        svg += drawNote(nx, noteToY(nt.n, 'treble', tY), nt, 'treble', tY, { showNames, showFingers, highlightMel: st.expr, playId: pid });
         rhOff += nt.d;
       });
       let lhOff = 0;
-      m[st.lhKey].forEach(nt => {
+      m[st.lhKey].forEach((nt, idx) => {
         const nx = mx + 24 + (lhOff / 4) * (mW - 38);
-        svg += drawNote(nx, noteToY(nt.n, 'bass', bY), nt, 'bass', bY, { showNames, showFingers });
+        const pid = `s${stageIdx}-m${m.num}-lh-${idx}`;
+        svg += drawNote(nx, noteToY(nt.n, 'bass', bY), nt, 'bass', bY, { showNames, showFingers, playId: pid });
         lhOff += nt.d;
       });
     }
   }
+  svg += `<line class="playhead-line" x1="0" y1="0" x2="0" y2="0" opacity="0"/>`;
   svg += `</svg>`;
   return svg;
 }
@@ -505,11 +564,13 @@ async function togglePlay() {
   Tone.Transport.cancel();
   Tone.Transport.bpm.value = bpm;
   const spb = 60 / bpm;
-  // 4-beat count-in
   for (let c = 0; c < 4; c++) {
     Tone.Transport.schedule(time => {
       PianoEngine.playClick(c === 0, time);
-      Tone.Draw.schedule(() => { document.getElementById('countInText').textContent = `預備拍：${c+1}`; }, time);
+      Tone.Draw.schedule(() => {
+        const cue = document.getElementById('liveCue');
+        if (cue) cue.textContent = `預備拍：${c+1}`;
+      }, time);
     }, c * spb);
   }
   let totalBeats = 4;
@@ -518,22 +579,41 @@ async function togglePlay() {
       const bt = totalBeats + b;
       Tone.Transport.schedule(time => {
         if (metroOn) PianoEngine.playClick(b === 0, time);
-        if (b === 0) Tone.Draw.schedule(() => { document.getElementById('countInText').textContent = `正在播放：第 ${m.num} 小節（${m.chord}）`; }, time);
       }, bt * spb);
     }
     if (voiceMode !== 'lh') {
       let off = 0;
-      m[st.rhKey].forEach(nt => {
+      m[st.rhKey].forEach((nt, idx) => {
         const vel = voicingOn ? (nt.mel ? 0.88 : 0.62) : 0.78;
-        Tone.Transport.schedule(time => PianoEngine.playNote(nt.n, nt.d * spb, time, vel), (totalBeats + off) * spb);
+        const dur = nt.d * spb;
+        const pid = `s${stageIdx}-m${m.num}-rh-${idx}`;
+        Tone.Transport.schedule(time => {
+          PianoEngine.playNote(nt.n, dur, time, vel);
+          Tone.Draw.schedule(() => {
+            flashNoteById(pid, dur * 920, true);
+            const cue = document.getElementById('liveCue');
+            if (cue) cue.textContent = `m.${m.num} ${m.chord}｜右手：${nt.n}（${nt.f}指）`;
+          }, time);
+        }, (totalBeats + off) * spb);
         off += nt.d;
       });
     }
     if (voiceMode !== 'rh') {
       let off = 0;
-      m[st.lhKey].forEach(nt => {
+      m[st.lhKey].forEach((nt, idx) => {
         const vel = voicingOn ? 0.52 : 0.72;
-        Tone.Transport.schedule(time => PianoEngine.playNote(nt.n, nt.d * spb, time, vel), (totalBeats + off) * spb);
+        const dur = nt.d * spb;
+        const pid = `s${stageIdx}-m${m.num}-lh-${idx}`;
+        Tone.Transport.schedule(time => {
+          PianoEngine.playNote(nt.n, dur, time, vel);
+          Tone.Draw.schedule(() => {
+            flashNoteById(pid, dur * 920, voiceMode === 'lh');
+            if (voiceMode === 'lh') {
+              const cue = document.getElementById('liveCue');
+              if (cue) cue.textContent = `m.${m.num} ${m.chord}｜左手：${nt.n}（${nt.f}指）`;
+            }
+          }, time);
+        }, (totalBeats + off) * spb);
         off += nt.d;
       });
     }
@@ -550,8 +630,8 @@ async function togglePlay() {
 
 function stopPlay() {
   Tone.Transport.stop(); Tone.Transport.cancel(); isPlaying = false;
+  clearAllHighlights();
   document.getElementById('playBtn').textContent = '▶ 4 拍預備並播放';
-  document.getElementById('countInText').textContent = '';
 }
 
 function initChecklist() {
