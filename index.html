@@ -1,363 +1,272 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- iPad Web App Meta Tags (for "Add to Home Screen") -->
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Passacaglia 20H">
-  <title>《Passacaglia》20 小時鋼琴大師課｜學習總覽首頁</title>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Passacaglia 20H">
+<title>Passacaglia｜20 小時鋼琴大師課總覽</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<style>
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Noto Serif TC & Noto Sans TC -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@600;700;900&amp;display=swap" rel="stylesheet">
+:root {
+  --ivory: #FAF7F2; --paper: #FFFFFF; --ink: #1E1B18; --muted: #5C5349;
+  --gold: #B47B38; --gold-soft: #F7EDDA; --burgundy: #7C2332; --burgundy-soft: #F9ECEE;
+  --border: #E6DDD0; --shadow: 0 8px 24px rgba(30,27,24,0.06);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--ivory); color: var(--ink);
+  font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.65; -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, .serif { font-family: 'Noto Serif TC', Georgia, serif; }
+.top-nav {
+  background: var(--ink); color: #FAF7F2; padding: 12px 20px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  position: sticky; top: 0; z-index: 100; border-bottom: 2px solid var(--gold);
+}
+.top-nav a {
+  color: #FAF7F2; text-decoration: none; font-size: 0.92rem; padding: 6px 12px;
+  border-radius: 6px; transition: background 0.2s;
+}
+.top-nav a:hover { background: rgba(180,123,56,0.28); }
+.top-nav .nav-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.container { max-width: 1080px; margin: 0 auto; padding: 24px 18px 60px; }
+.hero {
+  background: var(--paper); border: 1px solid var(--border); border-radius: 16px;
+  padding: 28px 26px; box-shadow: var(--shadow); margin-bottom: 20px;
+  border-top: 5px solid var(--burgundy);
+}
+.badge {
+  display: inline-block; background: var(--gold-soft); color: #7A4F1D;
+  font-size: 0.82rem; font-weight: 700; padding: 4px 12px; border-radius: 999px;
+  margin-bottom: 10px; border: 1px solid #E5CFA8;
+}
+.hero h1 { margin: 4px 0 8px; font-size: 1.85rem; color: var(--ink); }
+.hero p { margin: 0; color: var(--muted); }
+.audio-banner {
+  background: var(--gold-soft); border: 1px solid #E5CFA8; color: #6B4416;
+  padding: 10px 16px; border-radius: 10px; margin-bottom: 18px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  font-size: 0.9rem; font-weight: 500;
+}
+.controls-card {
+  background: var(--paper); border: 1px solid var(--border); border-radius: 14px;
+  padding: 18px 20px; box-shadow: var(--shadow); margin-bottom: 20px;
+}
+.control-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px;
+}
+.control-row:last-child { margin-bottom: 0; }
+.btn {
+  border: 1px solid var(--border); background: var(--ivory); color: var(--ink);
+  padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 0.92rem;
+  font-weight: 600; transition: all 0.15s; font-family: inherit;
+}
+.btn:hover { background: var(--gold-soft); border-color: var(--gold); }
+.btn-primary { background: var(--burgundy); color: #fff; border-color: var(--burgundy); }
+.btn-primary:hover { background: #631B27; }
+.btn-gold { background: var(--gold); color: #fff; border-color: var(--gold); }
+.btn-gold:hover { background: #96642B; }
+.btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.tab-btn {
+  padding: 10px 16px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--paper); color: var(--muted); cursor: pointer; font-weight: 600;
+  font-size: 0.93rem; transition: all 0.2s; font-family: inherit;
+}
+.tab-btn.active {
+  background: var(--burgundy); color: #fff; border-color: var(--burgundy);
+  box-shadow: 0 4px 12px rgba(124,35,50,0.22);
+}
+.stage-panel {
+  background: var(--paper); border: 1px solid var(--border); border-radius: 16px;
+  padding: 22px; box-shadow: var(--shadow); margin-bottom: 24px;
+}
+.stage-panel.hidden { display: none; }
+.tip-box {
+  background: var(--burgundy-soft); border-left: 4px solid var(--burgundy);
+  padding: 14px 16px; border-radius: 0 10px 10px 0; margin: 12px 0 18px; font-size: 0.94rem;
+}
+.score-wrap {
+  overflow-x: auto; background: #FFFDF9; border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px; margin: 12px 0;
+}
+.score-wrap svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.note-hit { cursor: pointer; transition: opacity 0.15s; }
+.note-hit:hover { opacity: 0.65; }
+.checklist-card {
+  background: var(--paper); border: 1px solid var(--border); border-radius: 16px;
+  padding: 22px; box-shadow: var(--shadow); margin-top: 24px;
+}
+.check-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(115px, 1fr)); gap: 8px; margin-top: 12px;
+}
+.check-item {
+  display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+  border: 1px solid var(--border); border-radius: 8px; background: var(--ivory);
+  cursor: pointer; font-size: 0.88rem; user-select: none;
+}
+.check-item.done { background: var(--gold-soft); border-color: var(--gold); font-weight: 700; }
+.progress-bar {
+  height: 12px; background: #EAE2D6; border-radius: 999px; overflow: hidden; margin: 10px 0;
+}
+.progress-fill {
+  height: 100%; background: linear-gradient(90deg, var(--gold), var(--burgundy));
+  width: 0%; transition: width 0.35s ease;
+}
+.slider-group { display: inline-flex; align-items: center; gap: 6px; font-size: 0.88rem; font-weight: 600; }
+.sandbox-note {
+  font-size: 0.84rem; color: var(--muted); background: var(--ivory);
+  padding: 10px 14px; border-radius: 8px; border: 1px dashed var(--border); margin-top: 12px;
+}
+.grad-banner {
+  display: none; background: linear-gradient(135deg, #B47B38, #D9A441);
+  color: #fff; padding: 20px 24px; border-radius: 14px; text-align: center;
+  margin: 16px 0; box-shadow: 0 8px 24px rgba(180,123,56,0.3);
+}
+.grad-banner.unlocked { display: block; }
+@media print {
+  body { background: #fff !important; color: #000 !important; }
+  .top-nav, .controls-card, .tabs, .audio-banner, .no-print, .sandbox-note { display: none !important; }
+  .stage-panel, .stage-panel.hidden { display: block !important; box-shadow: none !important; border: 1px solid #ccc !important; page-break-inside: avoid; margin-bottom: 18px; }
+  .hero, .checklist-card { box-shadow: none !important; border: 1px solid #ccc !important; }
+  @page { size: A4 portrait; margin: 12mm; }
+}
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ivory: '#FAF7F2',
-            paper: '#FFFFFF',
-            ebony: '#1A1715',
-            ink: '#1E1B18',
-            muted: '#615A52',
-            gold: '#B47B38',
-            goldDark: '#8A5A20',
-            goldSoft: '#F7EDDA',
-            velvet: '#7C2332',
-            velvetSoft: '#F9ECEE',
-            borderWarm: '#E5DDD0',
-          },
-          fontFamily: {
-            serif: ['"Noto Serif TC"', 'Georgia', 'serif'],
-            sans: ['"Noto Sans TC"', 'system-ui', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
-
-  <style>
-    body {
-      background-color: #FAF7F2;
-      color: #1E1B18;
-      font-family: "Noto Sans TC", system-ui, sans-serif;
-    }
-
-    .course-card {
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-    .course-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 14px 28px -10px rgba(30, 27, 24, 0.12);
-    }
-    .course-card:active {
-      transform: scale(0.99);
-    }
-  </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Noto Sans TC", system-ui, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-10{margin-bottom:2.5rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-8{margin-bottom:2rem}.mt-3{margin-top:0.75rem}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:0.375rem}.h-2{height:0.5rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-4{width:1rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-5xl{max-width:64rem}.list-inside{list-style-position:inside}.list-decimal{list-style-type:decimal}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-t{border-top-width:1px}.border-borderWarm{--tw-border-opacity:1;border-color:rgb(229 221 208 / var(--tw-border-opacity, 1))}.border-borderWarm\/80{border-color:rgb(229 221 208 / 0.8)}.border-gold\/40{border-color:rgb(180 123 56 / 0.4)}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-600{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.bg-amber-700{--tw-bg-opacity:1;background-color:rgb(180 83 9 / var(--tw-bg-opacity, 1))}.bg-ebony{--tw-bg-opacity:1;background-color:rgb(26 23 21 / var(--tw-bg-opacity, 1))}.bg-gold{--tw-bg-opacity:1;background-color:rgb(180 123 56 / var(--tw-bg-opacity, 1))}.bg-goldSoft{--tw-bg-opacity:1;background-color:rgb(247 237 218 / var(--tw-bg-opacity, 1))}.bg-ivory{--tw-bg-opacity:1;background-color:rgb(250 247 242 / var(--tw-bg-opacity, 1))}.bg-ivory\/80{background-color:rgb(250 247 242 / 0.8)}.bg-stone-100{--tw-bg-opacity:1;background-color:rgb(245 245 244 / var(--tw-bg-opacity, 1))}.bg-velvet{--tw-bg-opacity:1;background-color:rgb(124 35 50 / var(--tw-bg-opacity, 1))}.bg-velvetSoft{--tw-bg-opacity:1;background-color:rgb(249 236 238 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-amber-600{--tw-gradient-from:#d97706 var(--tw-gradient-from-position);--tw-gradient-to:rgb(217 119 6 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-ebony{--tw-gradient-from:#1A1715 var(--tw-gradient-from-position);--tw-gradient-to:rgb(26 23 21 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-gold{--tw-gradient-to:rgb(180 123 56 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #B47B38 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-velvet{--tw-gradient-to:#7C2332 var(--tw-gradient-to-position)}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-7{padding-top:1.75rem;padding-bottom:1.75rem}.pb-6{padding-bottom:1.5rem}.pt-4{padding-top:1rem}.text-center{text-align:center}.font-serif{font-family:"Noto Serif TC", Georgia, serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[11px\]{font-size:11px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-gold{--tw-text-opacity:1;color:rgb(180 123 56 / var(--tw-text-opacity, 1))}.text-goldDark{--tw-text-opacity:1;color:rgb(138 90 32 / var(--tw-text-opacity, 1))}.text-goldSoft{--tw-text-opacity:1;color:rgb(247 237 218 / var(--tw-text-opacity, 1))}.text-ink{--tw-text-opacity:1;color:rgb(30 27 24 / var(--tw-text-opacity, 1))}.text-ink\/85{color:rgb(30 27 24 / 0.85)}.text-muted{--tw-text-opacity:1;color:rgb(97 90 82 / var(--tw-text-opacity, 1))}.text-muted\/80{color:rgb(97 90 82 / 0.8)}.text-velvet{--tw-text-opacity:1;color:rgb(124 35 50 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.duration-500{transition-duration:500ms}.selection\:bg-goldSoft *::selection{--tw-bg-opacity:1;background-color:rgb(247 237 218 / var(--tw-bg-opacity, 1))}.selection\:text-ink *::selection{--tw-text-opacity:1;color:rgb(30 27 24 / var(--tw-text-opacity, 1))}.selection\:bg-goldSoft::selection{--tw-bg-opacity:1;background-color:rgb(247 237 218 / var(--tw-bg-opacity, 1))}.selection\:text-ink::selection{--tw-text-opacity:1;color:rgb(30 27 24 / var(--tw-text-opacity, 1))}.hover\:border-amber-600\/60:hover{border-color:rgb(217 119 6 / 0.6)}.hover\:border-gold\/70:hover{border-color:rgb(180 123 56 / 0.7)}.hover\:border-velvet\/70:hover{border-color:rgb(124 35 50 / 0.7)}.hover\:bg-amber-200\/80:hover{background-color:rgb(253 230 138 / 0.8)}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:translate-x-1{--tw-translate-x:0.25rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:bg-amber-800{--tw-bg-opacity:1;background-color:rgb(146 64 14 / var(--tw-bg-opacity, 1))}.group:hover .group-hover\:bg-goldDark{--tw-bg-opacity:1;background-color:rgb(138 90 32 / var(--tw-bg-opacity, 1))}.group:hover .group-hover\:bg-red-950{--tw-bg-opacity:1;background-color:rgb(69 10 10 / var(--tw-bg-opacity, 1))}.group:hover .group-hover\:text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-goldDark{--tw-text-opacity:1;color:rgb(138 90 32 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-velvet{--tw-text-opacity:1;color:rgb(124 35 50 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:mb-10{margin-bottom:2.5rem}.sm\:gap-6{gap:1.5rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-10{padding-top:2.5rem;padding-bottom:2.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:text-5xl{font-size:3rem;line-height:1}}</style></head>
-<body class="min-h-screen antialiased selection:bg-goldSoft selection:text-ink">
-
-  <!-- Top Decorative Accent Bar -->
-  <div class="h-1.5 w-full bg-gradient-to-r from-ebony via-gold to-velvet"></div>
-
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-7 sm:py-10">
-
-    <!-- Hero Header -->
-    <header class="text-center mb-8 sm:mb-10">
-      <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-ebony text-goldSoft text-xs font-bold tracking-wider mb-4 shadow-sm">
-        <span>THE FIRST 20 HOURS</span>
-        <span class="text-gold">•</span>
-        <span>CONCERT GRAND PIANO 成人高效練琴系統</span>
-      </div>
-
-      <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-ink tracking-tight leading-tight">
-        《Passacaglia》20 小時鋼琴大師課
-      </h1>
-      <p class="mt-3 text-sm sm:text-base text-muted max-w-2xl mx-auto leading-relaxed">
-        以喬許・考夫曼《首要 20 小時》理論打造的 A 小調（4/4 拍）系統化互動琴譜。全套內建<strong class="text-ink">真實音樂廳三角鋼琴音源</strong>，請依序點擊下方階段開始練習。
-      </p>
-    </header>
-
-    <!-- Overall 20-Hour Progress Dashboard (Auto-synced from localStorage) -->
-    <section class="bg-white border border-borderWarm rounded-3xl shadow-sm p-5 sm:p-7 mb-8">
-      <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
-        <div>
-          <div class="text-xs font-bold uppercase tracking-wider text-goldDark mb-1">20-Hour Mastery Tracker</div>
-          <h2 class="font-serif text-xl sm:text-2xl font-bold text-ink">我的 20 小時練琴總進度</h2>
-        </div>
-        <div class="flex items-baseline gap-2 bg-ivory px-4 py-2 rounded-2xl border border-borderWarm">
-          <span id="total-sessions-text" class="text-2xl sm:text-3xl font-black text-velvet font-serif">0</span>
-          <span class="text-xs sm:text-sm font-semibold text-muted">/ 44 次番茄鐘（<span id="total-pct-text">0%</span>）</span>
-        </div>
-      </div>
-
-      <!-- Master Progress Bar -->
-      <div class="w-full h-3.5 bg-stone-100 rounded-full overflow-hidden mb-3">
-        <div id="master-progress-bar" class="h-full bg-gradient-to-r from-amber-600 via-gold to-velvet transition-all duration-500 rounded-full" style="width: 0%"></div>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-        <p id="master-encourage" class="text-muted font-medium">「每天專注練琴 2 次 × 25 分鐘，20 小時後就能用音樂廳三角鋼琴般的流暢度完整彈奏！」</p>
-        <span class="text-xs text-muted/80">同網域自動同步三個階段打卡紀錄</span>
-      </div>
-    </section>
-
-    <!-- Three Stage Course Cards -->
-    <main class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 mb-10">
-
-      <!-- Card 1: Hours 1–8 -->
-      <a href="passacaglia_hours_1_8.html" class="course-card group flex flex-col justify-between bg-white border border-borderWarm hover:border-amber-600/60 rounded-3xl p-5 sm:p-6 shadow-sm">
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-4">
-            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">第一階段｜第 1–8 小時</span>
-            <span class="w-9 h-9 rounded-2xl bg-ivory border border-borderWarm flex items-center justify-center text-amber-700 font-serif font-bold text-lg">I</span>
-          </div>
-          <h3 class="font-serif text-xl font-bold text-ink group-hover:text-amber-800 transition mb-2">
-            左右手分練與骨架建立
-          </h3>
-          <p class="text-xs sm:text-sm text-muted leading-relaxed mb-4">
-            從 60 BPM 慢速起步，先拆解左手五度循環低音骨架與分解和弦，再攻克右手模進旋律與高音持續音。
-          </p>
-          <ul class="space-y-1.5 text-xs text-ink/85 mb-5">
-            <li class="flex items-center gap-2"><span class="text-amber-700">●</span> 4 份漸進單手練習譜</li>
-            <li class="flex items-center gap-2"><span class="text-amber-700">●</span> 音名與指法一鍵開關</li>
-            <li class="flex items-center gap-2"><span class="text-amber-700">●</span> 真實三角鋼琴單音與循環跟彈</li>
-          </ul>
-        </div>
-
-        <div class="pt-4 border-t border-borderWarm/80">
-          <div class="flex items-center justify-between text-xs mb-1.5">
-            <span class="font-semibold text-muted">本階段進度</span>
-            <span id="stage1-progress" class="font-bold text-amber-800">0 / 16 次</span>
-          </div>
-          <div class="w-full h-2 bg-stone-100 rounded-full overflow-hidden mb-4">
-            <div id="stage1-bar" class="h-full bg-amber-600 transition-all duration-300" style="width: 0%"></div>
-          </div>
-          <div class="w-full py-2.5 px-4 rounded-xl bg-amber-700 group-hover:bg-amber-800 text-white text-sm font-semibold text-center flex items-center justify-center gap-2 transition">
-            <span>進入第 1–8 小時練習</span>
-            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
-          </div>
-        </div>
-      </a>
-
-      <!-- Card 2: Hours 9–18 -->
-      <a href="passacaglia_hours_9_18.html" class="course-card group flex flex-col justify-between bg-white border border-borderWarm hover:border-gold/70 rounded-3xl p-5 sm:p-6 shadow-sm">
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-4">
-            <span class="px-3 py-1 rounded-full bg-goldSoft text-goldDark text-xs font-bold">第二階段｜第 9–18 小時</span>
-            <span class="w-9 h-9 rounded-2xl bg-ivory border border-borderWarm flex items-center justify-center text-goldDark font-serif font-bold text-lg">II</span>
-          </div>
-          <h3 class="font-serif text-xl font-bold text-ink group-hover:text-goldDark transition mb-2">
-            雙手合奏、踏板與表情
-          </h3>
-          <p class="text-xs sm:text-sm text-muted leading-relaxed mb-4">
-            從雙手骨架對位起跑，搭配垂直拍點對齊線、4 拍預備拍與 m.8–9 終止式特訓，逐步加入延音踏板與 Voicing 層次。
-          </p>
-          <ul class="space-y-1.5 text-xs text-ink/85 mb-5">
-            <li class="flex items-center gap-2"><span class="text-gold">●</span> 4 份高清晰雙手大譜表</li>
-            <li class="flex items-center gap-2"><span class="text-gold">●</span> 雙手 / 僅右手 / 僅左手即時切換</li>
-            <li class="flex items-center gap-2"><span class="text-gold">●</span> 區段循環與音後踩踏板標記</li>
-          </ul>
-        </div>
-
-        <div class="pt-4 border-t border-borderWarm/80">
-          <div class="flex items-center justify-between text-xs mb-1.5">
-            <span class="font-semibold text-muted">本階段進度</span>
-            <span id="stage2-progress" class="font-bold text-goldDark">0 / 24 次</span>
-          </div>
-          <div class="w-full h-2 bg-stone-100 rounded-full overflow-hidden mb-4">
-            <div id="stage2-bar" class="h-full bg-gold transition-all duration-300" style="width: 0%"></div>
-          </div>
-          <div class="w-full py-2.5 px-4 rounded-xl bg-gold group-hover:bg-goldDark text-white text-sm font-semibold text-center flex items-center justify-center gap-2 transition">
-            <span>進入第 9–18 小時練習</span>
-            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
-          </div>
-        </div>
-      </a>
-
-      <!-- Card 3: Hours 19–20 -->
-      <a href="passacaglia_hours_19_20.html" class="course-card group flex flex-col justify-between bg-white border border-borderWarm hover:border-velvet/70 rounded-3xl p-5 sm:p-6 shadow-sm">
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-4">
-            <span class="px-3 py-1 rounded-full bg-velvetSoft text-velvet text-xs font-bold">最終章｜第 19–20 小時</span>
-            <span class="w-9 h-9 rounded-2xl bg-ebony flex items-center justify-center text-goldSoft font-serif font-bold text-lg">III</span>
-          </div>
-          <h3 class="font-serif text-xl font-bold text-ink group-hover:text-velvet transition mb-2">
-            音樂會原速與舞台演繹
-          </h3>
-          <p class="text-xs sm:text-sm text-muted leading-relaxed mb-4">
-            衝刺 120 BPM 音樂會原速，體驗彈性速度（Rubato）、長樂句呼吸弧線、純淨原譜盲彈與溫暖 Am 滾奏收尾。
-          </p>
-          <ul class="space-y-1.5 text-xs text-ink/85 mb-5">
-            <li class="flex items-center gap-2"><span class="text-velvet">●</span> 音樂會 Rubato 與強弱動態引擎</li>
-            <li class="flex items-center gap-2"><span class="text-velvet">●</span> 一鍵切換「純淨原譜」盲彈模式</li>
-            <li class="flex items-center gap-2"><span class="text-velvet">●</span> 朗朗 5 項舞台檢核與畢業徽章</li>
-          </ul>
-        </div>
-
-        <div class="pt-4 border-t border-borderWarm/80">
-          <div class="flex items-center justify-between text-xs mb-1.5">
-            <span class="font-semibold text-muted">本階段進度</span>
-            <span id="stage3-progress" class="font-bold text-velvet">0 / 4 次</span>
-          </div>
-          <div class="w-full h-2 bg-stone-100 rounded-full overflow-hidden mb-4">
-            <div id="stage3-bar" class="h-full bg-velvet transition-all duration-300" style="width: 0%"></div>
-          </div>
-          <div class="w-full py-2.5 px-4 rounded-xl bg-velvet group-hover:bg-red-950 text-white text-sm font-semibold text-center flex items-center justify-center gap-2 transition">
-            <span>進入第 19–20 小時演出</span>
-            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
-          </div>
-        </div>
-      </a>
-
-    </main>
-
-    <!-- iPad Setup & Deployment Guide (GitHub Pages / Netlify Drop) -->
-    <section class="bg-white border border-borderWarm rounded-3xl shadow-sm p-5 sm:p-7 mb-8">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <div class="flex items-center gap-2.5">
-          <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-ebony text-goldSoft text-sm font-bold">iPad</span>
-          <h2 class="font-serif text-lg sm:text-xl font-bold text-ink">如何在 iPad 上流暢使用？（免費上架指南）</h2>
-        </div>
-        <button id="btn-download-index" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-goldSoft hover:bg-amber-200/80 text-goldDark border border-gold/40 font-semibold text-xs sm:text-sm transition active:scale-95">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"></path>
-          </svg>
-          <span>下載本首頁 index.html</span>
-        </button>
-      </div>
-
-      <p class="text-xs sm:text-sm text-muted mb-5 leading-relaxed">
-        請將以下 4 個檔案放在同一個資料夾內：
-        <code class="px-1.5 py-0.5 rounded bg-ivory border border-borderWarm text-ink font-semibold">index.html</code>、
-        <code class="px-1.5 py-0.5 rounded bg-ivory border border-borderWarm text-ink font-semibold">passacaglia_hours_1_8.html</code>、
-        <code class="px-1.5 py-0.5 rounded bg-ivory border border-borderWarm text-ink font-semibold">passacaglia_hours_9_18.html</code>、
-        <code class="px-1.5 py-0.5 rounded bg-ivory border border-borderWarm text-ink font-semibold">passacaglia_hours_19_20.html</code>
-      </p>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
-        <!-- Option A: GitHub Pages -->
-        <div class="bg-ivory/80 border border-borderWarm rounded-2xl p-4">
-          <div class="font-bold text-ink mb-2 flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-ebony text-white text-[11px]">推薦</span>
-            <span>方法一：GitHub Pages（永久免費、最穩定）</span>
-          </div>
-          <ol class="list-decimal list-inside space-y-1.5 text-muted leading-relaxed">
-            <li>登入 GitHub，建立一個新的公開倉庫（例如命名為 <code class="text-ink font-semibold">passacaglia</code>）。</li>
-            <li>點擊 <strong>Add file → Upload files</strong>，把上述 4 個 HTML 檔案一起拖曳上傳並按 Commit。</li>
-            <li>進入倉庫的 <strong>Settings → Pages</strong>，在 Branch 選擇 <strong>main</strong> 並按 Save。</li>
-            <li>等約 1 分鐘即可獲得專屬網址，用 iPad Safari 開啟並點擊<strong>「分享 → 加入主畫面」</strong>！</li>
-          </ol>
-        </div>
-
-        <!-- Option B: Netlify Drop -->
-        <div class="bg-ivory/80 border border-borderWarm rounded-2xl p-4">
-          <div class="font-bold text-ink mb-2 flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-gold text-white text-[11px]">最快</span>
-            <span>方法二：Netlify Drop（免設定，拖曳 10 秒上線）</span>
-          </div>
-          <ol class="list-decimal list-inside space-y-1.5 text-muted leading-relaxed">
-            <li>在電腦打開 <strong>app.netlify.com/drop</strong>（註冊免費帳號即可永久保存網址）。</li>
-            <li>把裝有這 4 個 HTML 檔案的<strong>整個資料夾</strong>直接拖曳到網頁虛線框中。</li>
-            <li>10 秒內立即產生一個 <code class="text-ink font-semibold">https://...netlify.app</code> 網址。</li>
-            <li>在 iPad Safari 開啟該網址並「加入主畫面」，馬上享受三角鋼琴琴譜 App！</li>
-          </ol>
-        </div>
-      </div>
-
-      <div id="download-status" class="mt-3 text-xs font-medium text-goldDark hidden"></div>
-    </section>
-
-    <footer class="text-center text-xs text-muted pb-6">
-      <p>《Passacaglia》20 小時成人鋼琴大師課｜「放鬆手腕、跟著呼吸歌唱，享受每一個音符在指尖流淌的時刻。」</p>
-    </footer>
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin: 22px 0; }
+.stage-card {
+  background: var(--paper); border: 1px solid var(--border); border-radius: 16px;
+  padding: 22px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between;
+  border-top: 4px solid var(--gold);
+}
+.stage-card h3 { margin: 6px 0 8px; font-size: 1.25rem; }
+.stage-card p { color: var(--muted); font-size: 0.92rem; margin: 0 0 12px; }
+.guide-box {
+  background: var(--paper); border: 1px solid var(--border); border-radius: 16px;
+  padding: 22px; box-shadow: var(--shadow); margin-top: 24px;
+}
+</style>
+</head>
+<body>
+<nav class="top-nav">
+  <div class="serif" style="font-weight:700;font-size:1.05rem;">🎹 Passacaglia 20 小時鋼琴大師課</div>
+  <div class="nav-links">
+    <a href="passacaglia_hours_1_8.html">第 1–8 小時</a>
+    <a href="passacaglia_hours_9_18.html">第 9–18 小時</a>
+    <a href="passacaglia_hours_19_20.html">第 19–20 小時</a>
   </div>
+</nav>
 
-  <script>
-    /**
-     * Read live practice progress from localStorage shared across all 3 stage pages
-     */
-    function loadCount(key, maxCount) {
-      try {
-        const raw = localStorage.getItem(key);
-        if (!raw) return 0;
-        const obj = JSON.parse(raw);
-        const count = Object.values(obj).filter(Boolean).length;
-        return Math.min(count, maxCount);
-      } catch {
-        return 0;
-      }
-    }
+<main class="container">
+  <section class="hero">
+    <span class="badge">喬許・考夫曼《首要 20 小時》× 朗朗大師課教學法</span>
+    <h1>Passacaglia（帕薩卡利亞舞曲）</h1>
+    <p>Handel-Halvorsen｜A 小調・4/4 拍・完整原譜 8 小節核心變奏（Am – Dm – G – C – F – Dm – E – Am）</p>
+    <p style="margin-top:8px;color:#7C2332;font-weight:600;">專為成人學習者設計：44 次 × 25 分鐘番茄鐘，從手腕放鬆到音樂廳三角鋼琴原速演繹。</p>
+  </section>
 
-    function updateDashboard() {
-      const s1 = loadCount('passacaglia_8h_checklist_v1', 16);
-      const s2 = loadCount('passacaglia_9_18h_checklist_v1', 24);
-      const s3 = loadCount('passacaglia_19_20h_sessions_v1', 4);
-      const total = s1 + s2 + s3;
-      const totalMax = 44;
-      const totalPct = Math.round((total / totalMax) * 100);
+  <section class="controls-card">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+      <h2 style="margin:0;font-size:1.3rem;">📊 20 小時總進度儀表板</h2>
+      <div id="totalText" style="font-weight:700;color:var(--burgundy);font-size:1.1rem;">0 / 44 次番茄鐘（0%）</div>
+    </div>
+    <div class="progress-bar"><div id="totalFill" class="progress-fill"></div></div>
+    <p id="encourageMsg" style="margin:8px 0 0;color:var(--muted);font-size:0.95rem;">
+      準備好開始第一堂 25 分鐘了嗎？記住：手腕放鬆，讓手臂的自然重量沉進琴鍵裡！
+    </p>
+  </section>
 
-      // Update Stage Cards
-      document.getElementById('stage1-progress').textContent = `${s1} / 16 次`;
-      document.getElementById('stage1-bar').style.width = `${Math.round((s1 / 16) * 100)}%`;
+  <section class="cards-grid">
+    <article class="stage-card">
+      <div>
+        <span class="badge">階段一｜第 1–8 小時</span>
+        <h3>左右手分練與骨架建立</h3>
+        <p>從左手 1-5-8 和弦骨架出發，拆解右手歌唱主旋律，再進入完整原譜音型，徹底消除雙手打結。</p>
+        <div style="font-size:0.86rem;font-weight:600;" id="s1Text">進度：0 / 16 次</div>
+        <div class="progress-bar"><div id="s1Fill" class="progress-fill"></div></div>
+      </div>
+      <a class="btn btn-primary" style="text-align:center;text-decoration:none;margin-top:12px;" href="passacaglia_hours_1_8.html">進入第 1–8 小時練習 →</a>
+    </article>
 
-      document.getElementById('stage2-progress').textContent = `${s2} / 24 次`;
-      document.getElementById('stage2-bar').style.width = `${Math.round((s2 / 24) * 100)}%`;
+    <article class="stage-card" style="border-top-color:var(--burgundy);">
+      <div>
+        <span class="badge">階段二｜第 9–18 小時</span>
+        <h3>雙手合奏、踏板與表情</h3>
+        <p>大譜表垂直拍點對齊、第 7–8 小節終止式特訓循環、音後踩踏板（Syncopated Pedaling）與 Voicing 聲部層次。</p>
+        <div style="font-size:0.86rem;font-weight:600;" id="s2Text">進度：0 / 24 次</div>
+        <div class="progress-bar"><div id="s2Fill" class="progress-fill"></div></div>
+      </div>
+      <a class="btn btn-primary" style="text-align:center;text-decoration:none;margin-top:12px;" href="passacaglia_hours_9_18.html">進入第 9–18 小時練習 →</a>
+    </article>
 
-      document.getElementById('stage3-progress').textContent = `${s3} / 4 次`;
-      document.getElementById('stage3-bar').style.width = `${Math.round((s3 / 4) * 100)}%`;
+    <article class="stage-card" style="border-top-color:#1E1B18;">
+      <div>
+        <span class="badge">階段三｜第 19–20 小時</span>
+        <h3>音樂會原速與舞台演繹</h3>
+        <p>96 BPM 原速流暢度、長樂句呼吸弧線、彈性速度（Rubato）、盲彈純淨原譜與 20 小時畢業檢核。</p>
+        <div style="font-size:0.86rem;font-weight:600;" id="s3Text">進度：0 / 4 次</div>
+        <div class="progress-bar"><div id="s3Fill" class="progress-fill"></div></div>
+      </div>
+      <a class="btn btn-primary" style="text-align:center;text-decoration:none;margin-top:12px;" href="passacaglia_hours_19_20.html">進入第 19–20 小時演出 →</a>
+    </article>
+  </section>
 
-      // Update Master Progress
-      document.getElementById('total-sessions-text').textContent = total;
-      document.getElementById('total-pct-text').textContent = `${totalPct}%`;
-      document.getElementById('master-progress-bar').style.width = `${totalPct}%`;
+  <section class="guide-box">
+    <h2 style="margin-top:0;font-size:1.25rem;">📱 免費上架與 iPad 原生 App 使用指南</h2>
+    <ol style="padding-left:20px;margin:10px 0;">
+      <li>將全套 4 個檔案（<code>index.html</code>、<code>passacaglia_hours_1_8.html</code>、<code>passacaglia_hours_9_18.html</code>、<code>passacaglia_hours_19_20.html</code>）放在同一個資料夾。</li>
+      <li>上傳至 <strong>GitHub Pages</strong>（建立公開 Repo → Upload files → Settings → Pages 啟用）或直接拖曳資料夾至 <strong>Netlify Drop</strong>，即可獲得專屬網址。</li>
+      <li>在 <strong>iPad Safari</strong> 開啟網址，點選右上角「分享」→「<strong>加入主畫面</strong>」，即可像原生鋼琴 App 一樣全螢幕放在譜架上練習！</li>
+    </ol>
+    <div style="margin-top:14px;">
+      <button class="btn btn-gold no-print" onclick="downloadSelf('index.html')">⬇ 下載本首頁 index.html</button>
+    </div>
+  </section>
+</main>
 
-      const encourage = document.getElementById('master-encourage');
-      if (total === 0) {
-        encourage.textContent = '「每天專注練琴 2 次 × 25 分鐘，20 小時後就能用音樂廳三角鋼琴般的流暢度完整彈奏！」';
-      } else if (total < 16) {
-        encourage.textContent = '太棒了！您正在打下最紮實的單手肌肉記憶地基，放慢速度就是最快的捷徑。';
-      } else if (total < 40) {
-        encourage.textContent = '雙手合奏與踏板共鳴正在成形！繼續保持每天 25 分鐘的輕鬆節奏。';
-      } else if (total < 44) {
-        encourage.textContent = '進入最後 2 小時音樂會衝刺階段！準備好為自己錄下完美的畢業演出吧！';
-      } else {
-        encourage.textContent = '🏆 恭喜完成全部 20 小時《Passacaglia》大師課！您的堅持與音樂熱情令人敬佩！';
-      }
-    }
+<script>
+function countDone(key) {
+  try {
+    const arr = JSON.parse(localStorage.getItem(key) || '[]');
+    return Array.isArray(arr) ? arr.filter(Boolean).length : 0;
+  } catch { return 0; }
+}
+function refreshDashboard() {
+  const c1 = countDone('passacaglia_8h_checklist_v1');
+  const c2 = countDone('passacaglia_9_18h_checklist_v1');
+  const c3 = countDone('passacaglia_19_20h_sessions_v1');
+  const total = c1 + c2 + c3;
+  const pct = Math.round((total / 44) * 100);
+  document.getElementById('totalText').textContent = `${total} / 44 次番茄鐘（${pct}%）`;
+  document.getElementById('totalFill').style.width = pct + '%';
+  document.getElementById('s1Text').textContent = `進度：${c1} / 16 次`;
+  document.getElementById('s1Fill').style.width = Math.round((c1/16)*100) + '%';
+  document.getElementById('s2Text').textContent = `進度：${c2} / 24 次`;
+  document.getElementById('s2Fill').style.width = Math.round((c2/24)*100) + '%';
+  document.getElementById('s3Text').textContent = `進度：${c3} / 4 次`;
+  document.getElementById('s3Fill').style.width = Math.round((c3/4)*100) + '%';
 
-    function downloadIndexHTML() {
-      try {
-        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'index.html';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        const status = document.getElementById('download-status');
-        status.textContent = '✓ 已觸發下載 index.html！請將它與其他三個琴譜檔案放在同一個資料夾中上傳。';
-        status.classList.remove('hidden');
-      } catch (err) {
-        console.warn('Download error:', err);
-      }
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      updateDashboard();
-      document.getElementById('btn-download-index').addEventListener('click', downloadIndexHTML);
-    });
-
-    // Refresh progress if user returns via iPad Safari back/forward cache
-    window.addEventListener('pageshow', updateDashboard);
-  </script>
-
-</body></html>
+  const msg = document.getElementById('encourageMsg');
+  if (total === 0) msg.textContent = '準備好開始第一堂 25 分鐘了嗎？記住：手腕放鬆，讓手臂的自然重量沉進琴鍵裡！';
+  else if (total < 16) msg.textContent = '太棒了！你正在建立最穩固的左右手肌肉記憶，慢就是快，保持呼吸！';
+  else if (total < 40) msg.textContent = '雙手已經開始對話了！專注於傾聽右手歌唱的旋律，讓左手像溫柔的大提琴托住它。';
+  else if (total < 44) msg.textContent = '距離 20 小時音樂會演出只差最後幾步！享受每一次踏板共鳴與音樂呼吸。';
+  else msg.textContent = '🏆 恭喜完成 20 小時 Passacaglia 大師課！你已擁有站上舞台自信演繹的實力！';
+}
+function downloadSelf(filename) {
+  const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+}
+window.addEventListener('pageshow', refreshDashboard);
+refreshDashboard();
+</script>
+</body>
+</html>

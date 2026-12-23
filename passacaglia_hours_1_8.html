@@ -1,1377 +1,518 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>《Passacaglia》第 1–8 小時分階段左右手練習琴譜</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Tone.js for Real Acoustic Grand Piano Sampling & Concert Hall Reverb -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-  <!-- Google Fonts: Noto Serif TC & Noto Sans TC -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ivory: '#FAF8F5',
-            paper: '#FFFFFF',
-            ink: '#1C1917',
-            muted: '#57534E',
-            amberAccent: '#B45309',
-            amberBright: '#D97706',
-            amberSoft: '#FEF3C7',
-            borderWarm: '#E7E2D8',
-          },
-          fontFamily: {
-            serif: ['"Noto Serif TC"', 'Georgia', 'serif'],
-            sans: ['"Noto Sans TC"', 'system-ui', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
-
-  <style>
-    body {
-      background-color: #FAF8F5;
-      color: #1C1917;
-      font-family: "Noto Sans TC", system-ui, sans-serif;
-    }
-
-    /* Smooth transitions for interactive SVG notes */
-    .note-group {
-      transition: transform 0.08s ease;
-      cursor: pointer;
-    }
-    .note-group.active-note .notehead {
-      fill: #D97706 !important;
-      stroke: #D97706 !important;
-    }
-    .note-group.active-note .note-stem,
-    .note-group.active-note .note-flag,
-    .note-group.active-note .note-dot,
-    .note-group.active-note .note-accidental {
-      stroke: #D97706 !important;
-      fill: #D97706 !important;
-    }
-    .note-group.active-note .note-finger {
-      fill: #B45309 !important;
-      font-weight: 800;
-    }
-    .note-group.active-note .note-pitch {
-      fill: #B45309 !important;
-      font-weight: 700;
-    }
-
-    /* Custom Range Slider */
-    input[type="range"] {
-      accent-color: #B45309;
-    }
-
-    /* Print-Ready Styles */
-    @media print {
-      @page {
-        size: A4 portrait;
-        margin: 12mm 10mm;
-      }
-      body {
-        background-color: #FFFFFF !important;
-        color: #000000 !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-      .no-print {
-        display: none !important;
-      }
-      .print-show-all {
-        display: block !important;
-      }
-      .sheet-card {
-        box-shadow: none !important;
-        border: 1px solid #D6D3D1 !important;
-        background-color: #FFFFFF !important;
-        page-break-inside: avoid;
-        break-inside: avoid;
-        margin-bottom: 14px !important;
-        padding: 14px 16px !important;
-      }
-      .sheet-card:nth-of-type(2) {
-        page-break-after: always;
-        break-after: page;
-      }
-      .print-header {
-        border-bottom: 2px solid #1C1917 !important;
-        padding-bottom: 8px !important;
-        margin-bottom: 12px !important;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>第 1–8 小時｜Passacaglia 左右手分練與骨架建立</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+<style>
+:root {
+  --ivory: #FAF7F2; --paper: #FFFFFF; --ink: #1E1B18; --muted: #5C5349;
+  --gold: #B47B38; --gold-soft: #F7EDDA; --burgundy: #7C2332; --burgundy-soft: #F9ECEE;
+  --border: #E6DDD0; --shadow: 0 8px 24px rgba(30,27,24,0.06);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--ivory); color: var(--ink);
+  font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.65; -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, .serif { font-family: 'Noto Serif TC', Georgia, serif; }
+.top-nav {
+  background: var(--ink); color: #FAF7F2; padding: 12px 20px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  position: sticky; top: 0; z-index: 100; border-bottom: 2px solid var(--gold);
+}
+.top-nav a {
+  color: #FAF7F2; text-decoration: none; font-size: 0.92rem; padding: 6px 12px;
+  border-radius: 6px; transition: background 0.2s;
+}
+.top-nav a:hover { background: rgba(180,123,56,0.28); }
+.top-nav .nav-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.container { max-width: 1080px; margin: 0 auto; padding: 24px 18px 60px; }
+.hero {
+  background: var(--paper); border: 1px solid var(--border); border-radius: 16px;
+  padding: 28px 26px; box-shadow: var(--shadow); margin-bottom: 20px;
+  border-top: 5px solid var(--burgundy);
+}
+.badge {
+  display: inline-block; background: var(--gold-soft); color: #7A4F1D;
+  font-size: 0.82rem; font-weight: 700; padding: 4px 12px; border-radius: 999px;
+  margin-bottom: 10px; border: 1px solid #E5CFA8;
+}
+.hero h1 { margin: 4px 0 8px; font-size: 1.85rem; color: var(--ink); }
+.hero p { margin: 0; color: var(--muted); }
+.audio-banner {
+  background: var(--gold-soft); border: 1px solid #E5CFA8; color: #6B4416;
+  padding: 10px 16px; border-radius: 10px; margin-bottom: 18px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  font-size: 0.9rem; font-weight: 500;
+}
+.controls-card {
+  background: var(--paper); border: 1px solid var(--border); border-radius: 14px;
+  padding: 18px 20px; box-shadow: var(--shadow); margin-bottom: 20px;
+}
+.control-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px;
+}
+.control-row:last-child { margin-bottom: 0; }
+.btn {
+  border: 1px solid var(--border); background: var(--ivory); color: var(--ink);
+  padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 0.92rem;
+  font-weight: 600; transition: all 0.15s; font-family: inherit;
+}
+.btn:hover { background: var(--gold-soft); border-color: var(--gold); }
+.btn-primary { background: var(--burgundy); color: #fff; border-color: var(--burgundy); }
+.btn-primary:hover { background: #631B27; }
+.btn-gold { background: var(--gold); color: #fff; border-color: var(--gold); }
+.btn-gold:hover { background: #96642B; }
+.btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.tab-btn {
+  padding: 10px 16px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--paper); color: var(--muted); cursor: pointer; font-weight: 600;
+  font-size: 0.93rem; transition: all 0.2s; font-family: inherit;
+}
+.tab-btn.active {
+  background: var(--burgundy); color: #fff; border-color: var(--burgundy);
+  box-shadow: 0 4px 12px rgba(124,35,50,0.22);
+}
+.stage-panel {
+  background: var(--paper); border: 1px solid var(--border); border-radius: 16px;
+  padding: 22px; box-shadow: var(--shadow); margin-bottom: 24px;
+}
+.stage-panel.hidden { display: none; }
+.tip-box {
+  background: var(--burgundy-soft); border-left: 4px solid var(--burgundy);
+  padding: 14px 16px; border-radius: 0 10px 10px 0; margin: 12px 0 18px; font-size: 0.94rem;
+}
+.score-wrap {
+  overflow-x: auto; background: #FFFDF9; border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px; margin: 12px 0;
+}
+.score-wrap svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.note-hit { cursor: pointer; transition: opacity 0.15s; }
+.note-hit:hover { opacity: 0.65; }
+.checklist-card {
+  background: var(--paper); border: 1px solid var(--border); border-radius: 16px;
+  padding: 22px; box-shadow: var(--shadow); margin-top: 24px;
+}
+.check-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(115px, 1fr)); gap: 8px; margin-top: 12px;
+}
+.check-item {
+  display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+  border: 1px solid var(--border); border-radius: 8px; background: var(--ivory);
+  cursor: pointer; font-size: 0.88rem; user-select: none;
+}
+.check-item.done { background: var(--gold-soft); border-color: var(--gold); font-weight: 700; }
+.progress-bar {
+  height: 12px; background: #EAE2D6; border-radius: 999px; overflow: hidden; margin: 10px 0;
+}
+.progress-fill {
+  height: 100%; background: linear-gradient(90deg, var(--gold), var(--burgundy));
+  width: 0%; transition: width 0.35s ease;
+}
+.slider-group { display: inline-flex; align-items: center; gap: 6px; font-size: 0.88rem; font-weight: 600; }
+.sandbox-note {
+  font-size: 0.84rem; color: var(--muted); background: var(--ivory);
+  padding: 10px 14px; border-radius: 8px; border: 1px dashed var(--border); margin-top: 12px;
+}
+.grad-banner {
+  display: none; background: linear-gradient(135deg, #B47B38, #D9A441);
+  color: #fff; padding: 20px 24px; border-radius: 14px; text-align: center;
+  margin: 16px 0; box-shadow: 0 8px 24px rgba(180,123,56,0.3);
+}
+.grad-banner.unlocked { display: block; }
+@media print {
+  body { background: #fff !important; color: #000 !important; }
+  .top-nav, .controls-card, .tabs, .audio-banner, .no-print, .sandbox-note { display: none !important; }
+  .stage-panel, .stage-panel.hidden { display: block !important; box-shadow: none !important; border: 1px solid #ccc !important; page-break-inside: avoid; margin-bottom: 18px; }
+  .hero, .checklist-card { box-shadow: none !important; border: 1px solid #ccc !important; }
+  @page { size: A4 portrait; margin: 12mm; }
+}
+</style>
 </head>
-<body class="min-h-screen antialiased selection:bg-amber-200 selection:text-ink">
+<body>
+<nav class="top-nav">
+  <a href="index.html">← 返回 20 小時首頁總覽</a>
+  <div class="nav-links">
+    <a href="passacaglia_hours_9_18.html">下一階段：第 9–18 小時 →</a>
+  </div>
+</nav>
 
-  <!-- Main Container -->
-  <div class="max-w-5xl mx-auto px-3 sm:px-6 py-6 sm:py-8">
+<main class="container">
+  <section class="hero">
+    <span class="badge">階段一｜第 1–8 小時（16 次 × 25 分鐘）</span>
+    <h1>Passacaglia：左右手分練與骨架建立</h1>
+    <p>目標：先讓左手 1-5-8 成為自動導航，再讓右手唱出高音旋律，絕不一開始就雙手硬彈。</p>
+  </section>
 
-    <!-- Back to Home Navigation -->
-    <div class="no-print flex items-center justify-between mb-4">
-      <a href="index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-amberSoft/70 border border-borderWarm text-xs sm:text-sm font-semibold text-ink shadow-sm transition active:scale-95">
-        <svg class="w-4 h-4 text-amberAccent" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-        <span>返回 20 小時首頁總覽</span>
-      </a>
-      <a href="passacaglia_hours_9_18.html" class="inline-flex items-center gap-1 text-xs font-semibold text-amberAccent hover:underline">
-        <span>下一階段：第 9–18 小時 →</span>
-      </a>
-    </div>
-
-    <!-- Header -->
-    <header class="print-header text-center mb-6 border-b border-borderWarm pb-5">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100/80 text-amberAccent text-xs font-semibold tracking-wider mb-3 no-print">
-        <span>THE FIRST 20 HOURS</span>
-        <span>•</span>
-        <span>成人鋼琴高效練琴法</span>
-      </div>
-      <h1 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-ink tracking-tight">
-        《Passacaglia》第 1–8 小時分階段左右手練習琴譜
-      </h1>
-      <p class="mt-2 text-sm sm:text-base text-muted font-medium">
-        A小調（無升降記號）｜4/4拍｜目標速度 ♩= 120（慢練起步 ♩= 60）
-      </p>
-      <p class="mt-1 text-xs text-muted/80">
-        Handel–Halvorsen 經典改編版｜五度循環和弦進行：Am → Dm → G → C → F → Dm → E → Am
-      </p>
-    </header>
-
-    <!-- Grand Piano Audio Engine Status Banner -->
-    <div id="piano-status-banner" class="no-print mb-4 rounded-2xl border border-amber-700/30 bg-gradient-to-r from-stone-900 via-stone-800 to-stone-900 text-ivory px-4 py-3 shadow-sm flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <span id="piano-status-dot" class="w-3 h-3 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
-        <div>
-          <div class="text-xs sm:text-sm font-bold text-amberSoft flex items-center gap-2">
-            <span>真實音樂廳三角鋼琴音源（Salamander Concert Grand Piano）</span>
-            <span id="piano-status-badge" class="px-2 py-0.5 text-[10px] rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40">載入真實琴聲中...</span>
-          </div>
-          <p id="piano-status-desc" class="text-[11px] text-stone-300 mt-0.5">
-            採用真實錄製之音樂廳三角鋼琴取樣，搭配廳堂自然殘響與延音踏板共鳴，練習單手也能享受溫潤琴聲。
-          </p>
-        </div>
-      </div>
-      <div class="flex items-center gap-3 text-xs">
-        <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-stone-200">
-          <span>廳堂殘響</span>
-          <input id="reverb-slider" type="range" min="0" max="60" value="28" class="w-20 cursor-pointer" />
-          <span id="reverb-display" class="w-8 text-right font-semibold text-amberSoft">28%</span>
-        </label>
-      </div>
-    </div>
-
-    <!-- Sticky Practice & Audio Control Bar -->
-    <section class="no-print sticky top-2 z-30 bg-white/95 backdrop-blur-md border border-borderWarm rounded-2xl shadow-md p-3 sm:p-4 mb-6">
-      <div class="flex flex-col gap-3">
-        <!-- Top Row: Playback, Tempo, Print -->
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <!-- Playback Controls -->
-          <div class="flex items-center gap-2">
-            <button id="btn-play-pause" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amberAccent hover:bg-amber-800 text-white font-semibold text-sm shadow-sm transition active:scale-95">
-              <svg id="icon-play" class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              <svg id="icon-pause" class="w-4 h-4 fill-current hidden" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-              <span id="text-play-pause">播放目前練習</span>
-            </button>
-            <button id="btn-stop" type="button" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-ink font-medium text-sm transition active:scale-95" title="停止播放">
-              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>
-              <span class="hidden sm:inline">停止</span>
-            </button>
-          </div>
-
-          <!-- Tempo Slider & Presets -->
-          <div class="flex flex-wrap items-center gap-2 sm:gap-3 bg-ivory px-3 py-2 rounded-xl border border-borderWarm">
-            <div class="flex items-center gap-2">
-              <span class="text-xs font-semibold text-muted whitespace-nowrap">速度 BPM</span>
-              <input id="bpm-slider" type="range" min="50" max="120" value="60" step="1" class="w-24 sm:w-28 cursor-pointer" />
-              <span id="bpm-display" class="text-sm font-bold text-amberAccent w-12 text-right">60</span>
-            </div>
-          <!-- Print & Download Buttons -->
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="btn-print" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-ink hover:bg-stone-800 text-white font-medium text-xs sm:text-sm shadow-sm transition active:scale-95">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/>
-              </svg>
-              <span>列印 / 存成 PDF</span>
-            </button>
-            <button id="btn-download-html" type="button" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-amberSoft hover:bg-amber-200/80 text-amberAccent border border-amber-300 font-semibold text-xs sm:text-sm transition active:scale-95">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/>
-              </svg>
-              <span>下載獨立 HTML 琴譜檔</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Bottom Row: Toggles -->
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-borderWarm/70 text-xs sm:text-sm">
-          <div class="flex flex-wrap items-center gap-3 sm:gap-4">
-            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
-              <input id="toggle-pedal" type="checkbox" checked class="w-4 h-4 rounded accent-amber-700" />
-              <span class="font-semibold text-amberAccent">延音踏板共鳴</span>
-            </label>
-            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
-              <input id="toggle-metronome" type="checkbox" checked class="w-4 h-4 rounded accent-amber-700" />
-              <span class="font-medium text-ink">節拍器</span>
-            </label>
-            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
-              <input id="toggle-loop" type="checkbox" checked class="w-4 h-4 rounded accent-amber-700" />
-              <span class="font-medium text-ink">循環練習</span>
-            </label>
-            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
-              <input id="toggle-fingering" type="checkbox" checked class="w-4 h-4 rounded accent-amber-700" />
-              <span class="font-medium text-ink">顯示指法 (1–5)</span>
-            </label>
-            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
-              <input id="toggle-pitch" type="checkbox" checked class="w-4 h-4 rounded accent-amber-700" />
-              <span class="font-medium text-ink">顯示音名 (C4/A2)</span>
-            </label>
-          </div>
-          <div id="status-indicator" class="text-xs text-muted font-medium">
-            點擊任意音符可單音試聽
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- View Mode Tabs -->
-    <nav class="no-print flex flex-wrap gap-2 mb-6" aria-label="練習階段切換">
-      <button type="button" data-view="0" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition bg-amberAccent text-white border-amberAccent shadow-sm">
-        第 1–2 小時：左手骨架
-      </button>
-      <button type="button" data-view="1" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition bg-white text-muted border-borderWarm hover:border-amberAccent/50 hover:text-ink">
-        第 3–4 小時：左手分解和弦
-      </button>
-      <button type="button" data-view="2" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition bg-white text-muted border-borderWarm hover:border-amberAccent/50 hover:text-ink">
-        第 5–6 小時：右手旋律骨架
-      </button>
-      <button type="button" data-view="3" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition bg-white text-muted border-borderWarm hover:border-amberAccent/50 hover:text-ink">
-        第 7–8 小時：右手完整主題
-      </button>
-      <button type="button" data-view="all" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition bg-amberSoft/70 text-amberAccent border-amber-300 hover:bg-amberSoft">
-        檢視全部 4 份琴譜（適合列印）
-      </button>
-    </nav>
-
-    <!-- Sheet Music Cards Container -->
-    <main id="sheets-container" class="space-y-6">
-      <!-- Dynamically populated by JS -->
-    </main>
-
-    <!-- 8-Hour Practice Checklist (16 x 25-min Sessions) -->
-    <section class="no-print mt-10 bg-white border border-borderWarm rounded-2xl shadow-sm p-5 sm:p-6">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <div>
-          <h2 class="font-serif text-lg sm:text-xl font-bold text-ink">第 1–8 小時練習進度表（25 分鐘番茄鐘 × 16 次）</h2>
-          <p class="text-xs sm:text-sm text-muted mt-0.5">每次專注 25 分鐘、休息 5 分鐘，避免成人手部僵硬，自動儲存進度。</p>
-        </div>
-        <div class="flex items-center gap-3">
-          <span id="checklist-progress-text" class="text-sm font-bold text-amberAccent">已完成 0 / 16 次（0 小時）</span>
-          <button id="btn-reset-checklist" type="button" class="text-xs text-muted hover:text-red-700 underline">重置進度</button>
-        </div>
-      </div>
-
-      <!-- Progress Bar -->
-      <div class="w-full h-2.5 bg-stone-100 rounded-full overflow-hidden mb-5">
-        <div id="checklist-progress-bar" class="h-full bg-amberAccent transition-all duration-300" style="width: 0%"></div>
-      </div>
-
-      <!-- 4 Stage Groups -->
-      <div id="checklist-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <!-- Populated by JS -->
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="no-print mt-8 text-center text-xs text-muted pb-6">
-      <p>《Passacaglia》成人鋼琴 20 小時高效學習計畫｜建議每天練習 2 次（共 50 分鐘），第 8 小時結束即可進入雙手合奏階段。</p>
-    </footer>
+  <div class="audio-banner">
+    <span id="audioStatus">⏳ 正在載入 Salamander Concert Grand Piano 音樂廳三角鋼琴音源...</span>
+    <span style="font-size:0.82rem;">點擊譜上任意音符即可單音試聽</span>
   </div>
 
-  <script>
-    /**
-     * ============================================================================
-     * 1. MUSICAL DATA DEFINITION (Hours 1–8 Progressive Exercises)
-     * ============================================================================
-     * Exact match to Handel-Halvorsen Passacaglia in A minor (4/4, no key signature).
-     * Durations in quarter-note beats:
-     *   whole = 4, half = 2, dotted-quarter = 1.5, quarter = 1, eighth = 0.5
-     */
-    const EXERCISES = [
-      {
-        id: 'ex1',
-        stageBadge: '第 1–2 小時',
-        title: '【第 1–2 小時】左手低音骨架（8小節和弦根音與五度框架）',
-        handLabel: '左手（LH）｜低音譜號',
-        clef: 'bass',
-        startMeasure: 1,
-        coachingNote: '「先不彈滿8個音！用這兩小時建立五度循環（Am→Dm→G→C→F→Dm→E→Am）的空間感。練到不用低頭看鍵盤，小指就能準確落點。」',
-        measures: [
-          { chord: 'Am', notes: [{ p: 'A2', f: '5', d: 2 }, { p: 'E3', f: '1', d: 2 }] },
-          { chord: 'Dm', notes: [{ p: 'D2', f: '5', d: 2 }, { p: 'A2', f: '1', d: 2 }] },
-          { chord: 'G',  notes: [{ p: 'G2', f: '5', d: 2 }, { p: 'D3', f: '1', d: 2 }] },
-          { chord: 'C',  notes: [{ p: 'C2', f: '5', d: 2 }, { p: 'G2', f: '1', d: 2 }] },
-          { chord: 'F',  notes: [{ p: 'F2', f: '5', d: 2 }, { p: 'C3', f: '1', d: 2 }] },
-          { chord: 'Dm', notes: [{ p: 'D2', f: '5', d: 2 }, { p: 'A2', f: '1', d: 2 }] },
-          { chord: 'E',  notes: [{ p: 'E2', f: '5', d: 2 }, { p: 'B2', f: '1', d: 2 }] },
-          { chord: 'Am', notes: [{ p: 'A2', f: '5', d: 2 }, { p: 'E3', f: '1', d: 2 }] },
-        ]
-      },
-      {
-        id: 'ex2',
-        stageBadge: '第 3–4 小時',
-        title: '【第 3–4 小時】左手原譜分解和弦（8分音符流動伴奏）',
-        handLabel: '左手（LH）｜低音譜號',
-        clef: 'bass',
-        startMeasure: 1,
-        coachingNote: '「手腕像劃小圓弧一樣順著音高自然滾動（Wrist Rotation），切忌張開手掌硬撐。注意第7小節 E 和弦的升記號 G#3！」',
-        measures: [
-          { chord: 'Am', notes: [
-            { p: 'A2', f: '5', d: 0.5 }, { p: 'E3', f: '2', d: 0.5 }, { p: 'A3', f: '1', d: 0.5 }, { p: 'E3', f: '2', d: 0.5 },
-            { p: 'C4', f: '1', d: 0.5 }, { p: 'E3', f: '2', d: 0.5 }, { p: 'A3', f: '1', d: 0.5 }, { p: 'E3', f: '2', d: 0.5 }
-          ]},
-          { chord: 'Dm', notes: [
-            { p: 'D2', f: '5', d: 0.5 }, { p: 'A2', f: '2', d: 0.5 }, { p: 'D3', f: '1', d: 0.5 }, { p: 'A2', f: '2', d: 0.5 },
-            { p: 'F3', f: '1', d: 0.5 }, { p: 'A2', f: '2', d: 0.5 }, { p: 'D3', f: '1', d: 0.5 }, { p: 'A2', f: '2', d: 0.5 }
-          ]},
-          { chord: 'G', notes: [
-            { p: 'G2', f: '5', d: 0.5 }, { p: 'D3', f: '2', d: 0.5 }, { p: 'G3', f: '1', d: 0.5 }, { p: 'D3', f: '2', d: 0.5 },
-            { p: 'B3', f: '1', d: 0.5 }, { p: 'D3', f: '2', d: 0.5 }, { p: 'G3', f: '1', d: 0.5 }, { p: 'D3', f: '2', d: 0.5 }
-          ]},
-          { chord: 'C', notes: [
-            { p: 'C2', f: '5', d: 0.5 }, { p: 'G2', f: '2', d: 0.5 }, { p: 'C3', f: '1', d: 0.5 }, { p: 'G2', f: '2', d: 0.5 },
-            { p: 'E3', f: '1', d: 0.5 }, { p: 'G2', f: '2', d: 0.5 }, { p: 'C3', f: '1', d: 0.5 }, { p: 'G2', f: '2', d: 0.5 }
-          ]},
-          { chord: 'F', notes: [
-            { p: 'F2', f: '5', d: 0.5 }, { p: 'C3', f: '2', d: 0.5 }, { p: 'F3', f: '1', d: 0.5 }, { p: 'C3', f: '2', d: 0.5 },
-            { p: 'A3', f: '1', d: 0.5 }, { p: 'C3', f: '2', d: 0.5 }, { p: 'F3', f: '1', d: 0.5 }, { p: 'C3', f: '2', d: 0.5 }
-          ]},
-          { chord: 'Dm', notes: [
-            { p: 'D2', f: '5', d: 0.5 }, { p: 'A2', f: '2', d: 0.5 }, { p: 'D3', f: '1', d: 0.5 }, { p: 'A2', f: '2', d: 0.5 },
-            { p: 'F3', f: '1', d: 0.5 }, { p: 'A2', f: '2', d: 0.5 }, { p: 'D3', f: '1', d: 0.5 }, { p: 'A2', f: '2', d: 0.5 }
-          ]},
-          { chord: 'E', notes: [
-            { p: 'E2', f: '5', d: 0.5 }, { p: 'B2', f: '2', d: 0.5 }, { p: 'E3', f: '1', d: 0.5 }, { p: 'B2', f: '2', d: 0.5 },
-            { p: 'G#3', f: '1', d: 0.5 }, { p: 'B2', f: '2', d: 0.5 }, { p: 'E3', f: '1', d: 0.5 }, { p: 'B2', f: '2', d: 0.5 }
-          ]},
-          { chord: 'Am', notes: [
-            { p: 'A2', f: '5', d: 0.5 }, { p: 'E3', f: '2', d: 0.5 }, { p: 'A3', f: '1', d: 0.5 }, { p: 'E3', f: '2', d: 0.5 },
-            { p: 'C4', f: '1', d: 0.5 }, { p: 'E3', f: '2', d: 0.5 }, { p: 'A3', f: '1', d: 0.5 }, { p: 'E3', f: '2', d: 0.5 }
-          ]},
-        ]
-      },
-      {
-        id: 'ex3',
-        stageBadge: '第 5–6 小時',
-        title: '【第 5–6 小時】右手旋律骨架（抽離高音持續音，先唱出樂句）',
-        handLabel: '右手（RH）｜高音譜號',
-        clef: 'treble',
-        startMeasure: 3,
-        coachingNote: '「發現秘密了嗎？M3–4、M5–6、M7–8 是完全相同的手型往下平行移動（模進 Sequence）！邊彈邊哼唱，10分鐘就能背起來。」',
-        measures: [
-          { chord: 'Am', notes: [{ p: 'C5', f: '1', d: 1 }, { p: 'G5', f: '4', d: 1 }, { p: 'F5', f: '3', d: 1 }, { p: 'E5', f: '2', d: 1 }] },
-          { chord: 'Dm', notes: [{ p: 'F5', f: '3', d: 1 }, { p: 'D5', f: '1', d: 1 }, { p: 'E5', f: '2', d: 1 }, { p: 'F5', f: '3', d: 1 }] },
-          { chord: 'G',  notes: [{ p: 'B4', f: '1', d: 1 }, { p: 'F5', f: '4', d: 1 }, { p: 'E5', f: '3', d: 1 }, { p: 'D5', f: '2', d: 1 }] },
-          { chord: 'C',  notes: [{ p: 'E5', f: '3', d: 1 }, { p: 'C5', f: '1', d: 1 }, { p: 'D5', f: '2', d: 1 }, { p: 'E5', f: '3', d: 1 }] },
-          { chord: 'F',  notes: [{ p: 'A4', f: '1', d: 1 }, { p: 'E5', f: '4', d: 1 }, { p: 'D5', f: '3', d: 1 }, { p: 'C5', f: '2', d: 1 }] },
-          { chord: 'Dm', notes: [{ p: 'D5', f: '3', d: 1 }, { p: 'B4', f: '1', d: 1 }, { p: 'C5', f: '2', d: 1 }, { p: 'D5', f: '3', d: 1 }] },
-          { chord: 'E',  notes: [{ p: 'A5', f: '5', d: 1 }, { p: 'G#5', f: '4', d: 1 }, { p: 'F5', f: '3', d: 1 }, { p: 'G#5', f: '4', d: 1 }] },
-          { chord: 'Am', notes: [{ p: 'A5', f: '5', d: 4 }] },
-        ]
-      },
-      {
-        id: 'ex4',
-        stageBadge: '第 7–8 小時',
-        title: '【第 7–8 小時】右手原譜完整主題（加入高音持續音 Pedal Note）',
-        handLabel: '右手（RH）｜高音譜號',
-        clef: 'treble',
-        startMeasure: 3,
-        coachingNote: '「小指（5指）像羽翼般輕點上方持續音（A5→G5→F5），音量收輕；把手臂重量放在 1–4 指的下方旋律線，彈出立體層次感。」',
-        measures: [
-          { chord: 'Am', notes: [
-            { p: 'C5', f: '1', d: 0.5 }, { p: 'A5', f: '5', d: 0.5 }, { p: 'G5', f: '4', d: 0.5 }, { p: 'A5', f: '5', d: 0.5 },
-            { p: 'F5', f: '3', d: 0.5 }, { p: 'A5', f: '5', d: 0.5 }, { p: 'E5', f: '2', d: 0.5 }, { p: 'A5', f: '5', d: 0.5 }
-          ]},
-          { chord: 'Dm', notes: [
-            { p: 'F5', f: '3', d: 0.5 }, { p: 'A5', f: '5', d: 0.5 }, { p: 'D5', f: '1', d: 0.5 }, { p: 'A5', f: '5', d: 0.5 },
-            { p: 'E5', f: '2', d: 0.5 }, { p: 'A5', f: '5', d: 0.5 }, { p: 'F5', f: '3', d: 0.5 }, { p: 'A5', f: '5', d: 0.5 }
-          ]},
-          { chord: 'G', notes: [
-            { p: 'B4', f: '1', d: 0.5 }, { p: 'G5', f: '5', d: 0.5 }, { p: 'F5', f: '4', d: 0.5 }, { p: 'G5', f: '5', d: 0.5 },
-            { p: 'E5', f: '3', d: 0.5 }, { p: 'G5', f: '5', d: 0.5 }, { p: 'D5', f: '2', d: 0.5 }, { p: 'G5', f: '5', d: 0.5 }
-          ]},
-          { chord: 'C', notes: [
-            { p: 'E5', f: '3', d: 0.5 }, { p: 'G5', f: '5', d: 0.5 }, { p: 'C5', f: '1', d: 0.5 }, { p: 'G5', f: '5', d: 0.5 },
-            { p: 'D5', f: '2', d: 0.5 }, { p: 'G5', f: '5', d: 0.5 }, { p: 'E5', f: '3', d: 0.5 }, { p: 'G5', f: '5', d: 0.5 }
-          ]},
-          { chord: 'F', notes: [
-            { p: 'A4', f: '1', d: 0.5 }, { p: 'F5', f: '5', d: 0.5 }, { p: 'E5', f: '4', d: 0.5 }, { p: 'F5', f: '5', d: 0.5 },
-            { p: 'D5', f: '3', d: 0.5 }, { p: 'F5', f: '5', d: 0.5 }, { p: 'C5', f: '2', d: 0.5 }, { p: 'F5', f: '5', d: 0.5 }
-          ]},
-          { chord: 'Dm', notes: [
-            { p: 'D5', f: '3', d: 0.5 }, { p: 'F5', f: '5', d: 0.5 }, { p: 'B4', f: '1', d: 0.5 }, { p: 'F5', f: '5', d: 0.5 },
-            { p: 'C5', f: '2', d: 0.5 }, { p: 'F5', f: '5', d: 0.5 }, { p: 'D5', f: '3', d: 0.5 }, { p: 'F5', f: '5', d: 0.5 }
-          ]},
-          { chord: 'E', notes: [
-            { p: 'A5', f: '5', d: 1 },
-            { p: 'G#5', f: '4', d: 0.5 },
-            { p: 'F5', f: '3', d: 0.5 },
-            { p: 'G#5', f: '4', d: 1.5 },
-            { p: 'A5', f: '5', d: 0.5 }
-          ]},
-          { chord: 'Am', notes: [
-            { p: 'A5', f: '5', d: 4 }
-          ]},
-        ]
-      }
-    ];
+  <section class="controls-card">
+    <div class="control-row">
+      <button class="btn btn-primary" id="playBtn" onclick="togglePlay()">▶ 播放示範</button>
+      <button class="btn" onclick="stopPlay()">⏹ 停止</button>
+      <button class="btn" id="loopBtn" onclick="toggleLoop()">🔁 循環：關</button>
+      <button class="btn" id="metroBtn" onclick="toggleMetro()">🥁 節拍器：關</button>
+      <button class="btn active" id="sustainBtn" onclick="toggleSustain()">🎹 延音踏板：開</button>
+    </div>
+    <div class="control-row">
+      <div class="slider-group">
+        速度 BPM：<span id="bpmVal">56</span>
+        <input type="range" id="bpmSlider" min="40" max="104" value="56" oninput="setBpm(this.value)">
+        <button class="btn" onclick="setBpm(56)">56</button>
+        <button class="btn" onclick="setBpm(72)">72</button>
+        <button class="btn" onclick="setBpm(96)">96 原速</button>
+      </div>
+      <div class="slider-group">
+        廳堂殘響：<span id="revVal">28%</span>
+        <input type="range" id="revSlider" min="0" max="60" value="28" oninput="setRev(this.value)">
+      </div>
+    </div>
+    <div class="control-row">
+      <button class="btn active" id="nameBtn" onclick="toggleNames()">音名：開</button>
+      <button class="btn active" id="fingerBtn" onclick="toggleFingers()">指法：開</button>
+      <button class="btn btn-gold" onclick="window.print()">🖨 列印 / 存成 PDF</button>
+      <button class="btn" onclick="downloadSelf('passacaglia_hours_1_8.html')">⬇ 下載獨立 HTML 琴譜檔</button>
+    </div>
+    <div class="sandbox-note">💡 提示：若在預覽視窗中無法直接列印，請點擊「下載獨立 HTML 琴譜檔」，於瀏覽器開啟後即可完美列印 A4 琴譜。</div>
+  </section>
 
-    /**
-     * ============================================================================
-     * 2. PITCH & MUSIC THEORY UTILITIES
-     * ============================================================================
-     */
-    const DIATONIC_MAP = { C: 0, D: 1, E: 2, F: 3, G: 4, A: 5, B: 6 };
-    const SEMITONE_MAP = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(0)">1. 第 1–2 小時｜左手低音骨架</button>
+    <button class="tab-btn" onclick="switchTab(1)">2. 第 3–4 小時｜左手原譜伴奏</button>
+    <button class="tab-btn" onclick="switchTab(2)">3. 第 5–6 小時｜右手旋律骨架</button>
+    <button class="tab-btn" onclick="switchTab(3)">4. 第 7–8 小時｜右手完整原譜</button>
+    <button class="tab-btn" onclick="switchTab(4)">📖 檢視全部 4 份琴譜</button>
+  </div>
 
-    function parsePitch(pitchStr) {
-      const match = /^([A-G])(#|b)?(\d)$/.exec(pitchStr);
-      if (!match) return { letter: 'C', acc: '', octave: 4, diatonic: 28, midi: 60 };
-      const letter = match[1];
-      const acc = match[2] || '';
-      const octave = parseInt(match[3], 10);
-      const diatonic = octave * 7 + DIATONIC_MAP[letter];
-      let midi = (octave + 1) * 12 + SEMITONE_MAP[letter];
-      if (acc === '#') midi += 1;
-      if (acc === 'b') midi -= 1;
-      return { letter, acc, octave, diatonic, midi };
+  <div id="panelsContainer"></div>
+
+  <section class="checklist-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;">
+      <h2 style="margin:0;font-size:1.25rem;">🍅 第 1–8 小時專注打卡（16 次 × 25 分鐘）</h2>
+      <span id="checkCount" style="font-weight:700;color:var(--burgundy);">0 / 16</span>
+    </div>
+    <div class="progress-bar"><div id="checkFill" class="progress-fill"></div></div>
+    <div class="check-grid" id="checkGrid"></div>
+  </section>
+</main>
+
+<script>
+const SCORE = {"title": "Passacaglia（帕薩卡利亞舞曲）", "subtitle": "Handel-Halvorsen｜A 小調・4/4 拍・原譜 8 小節核心變奏", "slug": "passacaglia", "targetBpm": 96, "startBpm": 56, "measures": [{"num": 1, "chord": "Am", "dynamic": "mp", "breath": "↓ 落", "lh_skel": [{"n": "A2", "d": 2, "f": "5"}, {"n": "E3", "d": 2, "f": "2"}], "lh_full": [{"n": "A2", "d": 1, "f": "5"}, {"n": "E3", "d": 1, "f": "2"}, {"n": "A3", "d": 2, "f": "1"}], "rh_skel": [{"n": "C6", "d": 1, "f": "5"}, {"n": "F5", "d": 1, "f": "2"}, {"n": "G5", "d": 1, "f": "3"}, {"n": "A5", "d": 1, "f": "4"}], "rh_full": [{"n": "C6", "d": 0.5, "f": "5", "mel": true}, {"n": "E5", "d": 0.5, "f": "1"}, {"n": "F5", "d": 0.5, "f": "2", "mel": true}, {"n": "E5", "d": 0.5, "f": "1"}, {"n": "G5", "d": 0.5, "f": "3", "mel": true}, {"n": "E5", "d": 0.5, "f": "1"}, {"n": "A5", "d": 0.5, "f": "4", "mel": true}, {"n": "E5", "d": 0.5, "f": "1"}]}, {"num": 2, "chord": "Dm", "dynamic": "mp", "breath": "↗ 提", "lh_skel": [{"n": "D2", "d": 2, "f": "5"}, {"n": "A2", "d": 2, "f": "2"}], "lh_full": [{"n": "D2", "d": 1, "f": "5"}, {"n": "A2", "d": 1, "f": "2"}, {"n": "D3", "d": 2, "f": "1"}], "rh_skel": [{"n": "A5", "d": 1, "f": "2"}, {"n": "B5", "d": 1, "f": "3"}, {"n": "C6", "d": 1, "f": "4"}, {"n": "D6", "d": 1, "f": "5"}], "rh_full": [{"n": "A5", "d": 0.5, "f": "2", "mel": true}, {"n": "F5", "d": 0.5, "f": "1"}, {"n": "B5", "d": 0.5, "f": "3", "mel": true}, {"n": "F5", "d": 0.5, "f": "1"}, {"n": "C6", "d": 0.5, "f": "4", "mel": true}, {"n": "F5", "d": 0.5, "f": "1"}, {"n": "D6", "d": 0.5, "f": "5", "mel": true}, {"n": "F5", "d": 0.5, "f": "1"}]}, {"num": 3, "chord": "G", "dynamic": "cresc.", "breath": "↓ 落", "lh_skel": [{"n": "G2", "d": 2, "f": "5"}, {"n": "D3", "d": 2, "f": "2"}], "lh_full": [{"n": "G2", "d": 1, "f": "5"}, {"n": "D3", "d": 1, "f": "2"}, {"n": "G3", "d": 2, "f": "1"}], "rh_skel": [{"n": "B5", "d": 1, "f": "5"}, {"n": "E5", "d": 1, "f": "2"}, {"n": "F5", "d": 1, "f": "3"}, {"n": "G5", "d": 1, "f": "4"}], "rh_full": [{"n": "B5", "d": 0.5, "f": "5", "mel": true}, {"n": "D5", "d": 0.5, "f": "1"}, {"n": "E5", "d": 0.5, "f": "2", "mel": true}, {"n": "D5", "d": 0.5, "f": "1"}, {"n": "F5", "d": 0.5, "f": "3", "mel": true}, {"n": "D5", "d": 0.5, "f": "1"}, {"n": "G5", "d": 0.5, "f": "4", "mel": true}, {"n": "D5", "d": 0.5, "f": "1"}]}, {"num": 4, "chord": "C", "dynamic": "mf", "breath": "↗ 提", "lh_skel": [{"n": "C2", "d": 2, "f": "5"}, {"n": "G2", "d": 2, "f": "2"}], "lh_full": [{"n": "C2", "d": 1, "f": "5"}, {"n": "G2", "d": 1, "f": "2"}, {"n": "C3", "d": 2, "f": "1"}], "rh_skel": [{"n": "G5", "d": 1, "f": "2"}, {"n": "A5", "d": 1, "f": "3"}, {"n": "B5", "d": 1, "f": "4"}, {"n": "C6", "d": 1, "f": "5"}], "rh_full": [{"n": "G5", "d": 0.5, "f": "2", "mel": true}, {"n": "E5", "d": 0.5, "f": "1"}, {"n": "A5", "d": 0.5, "f": "3", "mel": true}, {"n": "E5", "d": 0.5, "f": "1"}, {"n": "B5", "d": 0.5, "f": "4", "mel": true}, {"n": "E5", "d": 0.5, "f": "1"}, {"n": "C6", "d": 0.5, "f": "5", "mel": true}, {"n": "E5", "d": 0.5, "f": "1"}]}, {"num": 5, "chord": "F", "dynamic": "mf", "breath": "↓ 落", "lh_skel": [{"n": "F2", "d": 2, "f": "5"}, {"n": "C3", "d": 2, "f": "2"}], "lh_full": [{"n": "F2", "d": 1, "f": "5"}, {"n": "C3", "d": 1, "f": "2"}, {"n": "F3", "d": 2, "f": "1"}], "rh_skel": [{"n": "A5", "d": 1, "f": "5"}, {"n": "D5", "d": 1, "f": "2"}, {"n": "E5", "d": 1, "f": "3"}, {"n": "F5", "d": 1, "f": "4"}], "rh_full": [{"n": "A5", "d": 0.5, "f": "5", "mel": true}, {"n": "C5", "d": 0.5, "f": "1"}, {"n": "D5", "d": 0.5, "f": "2", "mel": true}, {"n": "C5", "d": 0.5, "f": "1"}, {"n": "E5", "d": 0.5, "f": "3", "mel": true}, {"n": "C5", "d": 0.5, "f": "1"}, {"n": "F5", "d": 0.5, "f": "4", "mel": true}, {"n": "C5", "d": 0.5, "f": "1"}]}, {"num": 6, "chord": "Dm", "dynamic": "f", "breath": "↗ 提", "climax": true, "lh_skel": [{"n": "D2", "d": 2, "f": "5"}, {"n": "A2", "d": 2, "f": "2"}], "lh_full": [{"n": "D2", "d": 1, "f": "5"}, {"n": "A2", "d": 1, "f": "2"}, {"n": "D3", "d": 2, "f": "1"}], "rh_skel": [{"n": "F5", "d": 1, "f": "2"}, {"n": "G5", "d": 1, "f": "3"}, {"n": "A5", "d": 1, "f": "4"}, {"n": "B5", "d": 1, "f": "5"}], "rh_full": [{"n": "F5", "d": 0.5, "f": "2", "mel": true}, {"n": "D5", "d": 0.5, "f": "1"}, {"n": "G5", "d": 0.5, "f": "3", "mel": true}, {"n": "D5", "d": 0.5, "f": "1"}, {"n": "A5", "d": 0.5, "f": "4", "mel": true}, {"n": "D5", "d": 0.5, "f": "1"}, {"n": "B5", "d": 0.5, "f": "5", "mel": true}, {"n": "D5", "d": 0.5, "f": "1"}]}, {"num": 7, "chord": "E", "dynamic": "dim.", "breath": "↓ 落", "hard": true, "climax": true, "lh_skel": [{"n": "E2", "d": 2, "f": "5"}, {"n": "B2", "d": 2, "f": "2"}], "lh_full": [{"n": "E2", "d": 1, "f": "5"}, {"n": "B2", "d": 1, "f": "2"}, {"n": "E3", "d": 2, "f": "1"}], "rh_skel": [{"n": "A5", "d": 2, "f": "4"}, {"n": "G#5", "d": 1.5, "f": "3"}, {"n": "A5", "d": 0.5, "f": "4"}], "rh_full": [{"n": "A5", "d": 2, "f": "4", "mel": true}, {"n": "G#5", "d": 1.5, "f": "3", "mel": true}, {"n": "A5", "d": 0.5, "f": "4", "mel": true}]}, {"num": 8, "chord": "Am", "dynamic": "p / rit.", "breath": "↗ 提", "hard": true, "lh_skel": [{"n": "A2", "d": 2, "f": "5"}, {"n": "E3", "d": 2, "f": "2"}], "lh_full": [{"n": "A2", "d": 1, "f": "5"}, {"n": "E3", "d": 1, "f": "2"}, {"n": "A3", "d": 2, "f": "1"}], "rh_skel": [{"n": "A5", "d": 4, "f": "4"}], "rh_full": [{"n": "A5", "d": 4, "f": "4", "mel": true}]}]};
+
+const PianoEngine = (() => {
+  let sampler = null, fallback = null, eq = null, reverb = null, limiter = null, metro = null;
+  let mode = 'loading'; // 'salamander' | 'fallback' | 'loading'
+  let sustainOn = true;
+  let reverbWet = 0.28;
+
+  function updateBanner(msg) {
+    const el = document.getElementById('audioStatus');
+    if (el) el.textContent = msg;
+  }
+
+  function initFallback() {
+    if (fallback) return;
+    const filter = new Tone.Filter(2400, "lowpass");
+    fallback = new Tone.PolySynth(Tone.Synth, {
+      oscillator: { type: "fatsawtooth", count: 3, spread: 5 },
+      envelope: { attack: 0.008, decay: 0.45, sustain: 0.25, release: 1.4 }
+    }).connect(filter);
+    filter.connect(eq);
+    mode = 'fallback';
+    updateBanner('🎹 已切換至離線溫潤原聲鋼琴建模（Warm Acoustic Fallback）');
+  }
+
+  async function init() {
+    if (eq) return;
+    limiter = new Tone.Limiter(-2).toDestination();
+    reverb = new Tone.Reverb({ decay: 2.55, wet: reverbWet }).connect(limiter);
+    eq = new Tone.EQ3({ low: 1.8, mid: 0.8, high: -2.2 }).connect(reverb);
+    metro = new Tone.Synth({
+      oscillator: { type: "triangle" },
+      envelope: { attack: 0.002, decay: 0.04, sustain: 0, release: 0.03 }
+    }).connect(limiter);
+
+    const timer = setTimeout(() => {
+      if (mode === 'loading') initFallback();
+    }, 9000);
+
+    try {
+      sampler = new Tone.Sampler({
+        urls: {
+          A0: "A0.mp3", C1: "C1.mp3", "D#1": "Ds1.mp3", "F#1": "Fs1.mp3",
+          A1: "A1.mp3", C2: "C2.mp3", "D#2": "Ds2.mp3", "F#2": "Fs2.mp3",
+          A2: "A2.mp3", C3: "C3.mp3", "D#3": "Ds3.mp3", "F#3": "Fs3.mp3",
+          A3: "A3.mp3", C4: "C4.mp3", "D#4": "Ds4.mp3", "F#4": "Fs4.mp3",
+          A4: "A4.mp3", C5: "C5.mp3", "D#5": "Ds5.mp3", "F#5": "Fs5.mp3",
+          A5: "A5.mp3", C6: "C6.mp3", "D#6": "Ds6.mp3", "F#6": "Fs6.mp3",
+          A6: "A6.mp3", C7: "C7.mp3"
+        },
+        release: 1.6,
+        baseUrl: "https://tonejs.github.io/audio/salamander/",
+        onload: () => {
+          clearTimeout(timer);
+          mode = 'salamander';
+          updateBanner('✨ 真實音樂廳三角鋼琴音源已就緒（Salamander Concert Grand Piano）');
+        },
+        onerror: () => {
+          clearTimeout(timer);
+          initFallback();
+        }
+      }).connect(eq);
+    } catch (e) {
+      clearTimeout(timer);
+      initFallback();
     }
+  }
 
-    function midiToFreq(midi) {
-      return 440 * Math.pow(2, (midi - 69) / 12);
+  async function ensureReady() {
+    await Tone.start();
+    if (!eq) await init();
+  }
+
+  function playNote(note, durSec, time, velocity = 0.78) {
+    const relDur = sustainOn ? Math.max(1.25, durSec * 2.3) : Math.max(0.15, durSec * 0.95);
+    if (mode === 'salamander' && sampler) {
+      sampler.triggerAttackRelease(note, relDur, time, velocity);
+    } else {
+      if (!fallback) initFallback();
+      fallback.triggerAttackRelease(note, relDur, time, velocity * 0.75);
     }
+  }
 
-    /**
-     * ============================================================================
-     * 3. CUSTOM SVG SHEET MUSIC RENDERER (100% Self-Contained)
-     * ============================================================================
-     */
-    function renderSheetSVG(exercise, options = { showFingering: true, showPitch: true }) {
-      const svgWidth = 1000;
-      const systemHeight = 195;
-      const svgHeight = systemHeight * 2 + 12;
-      const lineSpacing = 12;
-      const halfStep = lineSpacing / 2; // 6px per diatonic step
+  function playClick(accent, time) {
+    if (!metro) return;
+    metro.triggerAttackRelease(accent ? "C6" : "G5", "32n", time, accent ? 0.35 : 0.2);
+  }
 
-      const topDiatonic = exercise.clef === 'treble' ? 38 : 26;    // F5 (treble) or A3 (bass)
-      const bottomDiatonic = exercise.clef === 'treble' ? 30 : 18; // E4 (treble) or G2 (bass)
-      const middleDiatonic = exercise.clef === 'treble' ? 34 : 22; // B4 (treble) or D3 (bass)
+  function setReverb(pct) {
+    reverbWet = pct / 100;
+    if (reverb) reverb.wet.value = reverbWet;
+  }
 
-      let svgParts = [];
-      svgParts.push(`<svg viewBox="0 0 ${svgWidth} ${svgHeight}" class="w-full h-auto select-none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${exercise.title}">`);
+  function setSustain(val) { sustainOn = val; }
 
-      let globalNoteIndex = 0;
+  return { init, ensureReady, playNote, playClick, setReverb, setSustain };
+})();
 
-      // Render 2 systems, 4 measures per system
-      for (let sys = 0; sys < 2; sys++) {
-        const yTop = sys * systemHeight + 62;
-        const staffLeft = 24;
-        const staffRight = svgWidth - 20;
+function downloadSelf(filename) {
+  const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
 
-        // 1. Draw 5 Staff Lines
-        for (let i = 0; i < 5; i++) {
-          const y = yTop + i * lineSpacing;
-          svgParts.push(`<line x1="${staffLeft}" y1="${y}" x2="${staffRight}" y2="${y}" stroke="#292524" stroke-width="1.15" />`);
-        }
 
-        // Left vertical closing barline
-        svgParts.push(`<line x1="${staffLeft}" y1="${yTop}" x2="${staffLeft}" y2="${yTop + 4 * lineSpacing}" stroke="#1C1917" stroke-width="1.8" />`);
-
-        // 2. Draw Clef
-        if (exercise.clef === 'treble') {
-          svgParts.push(`<text x="${staffLeft + 8}" y="${yTop + 41}" font-size="60" font-family="Georgia, 'Times New Roman', serif" fill="#1C1917">𝄞</text>`);
-        } else {
-          svgParts.push(`<text x="${staffLeft + 10}" y="${yTop + 37}" font-size="48" font-family="Georgia, 'Times New Roman', serif" fill="#1C1917">𝄢</text>`);
-        }
-
-        // 3. Draw 4/4 Time Signature on System 1 only
-        let contentStartX = staffLeft + 54;
-        if (sys === 0) {
-          svgParts.push(`<text x="${staffLeft + 56}" y="${yTop + 20}" font-size="22" font-weight="700" font-family="Georgia, serif" fill="#1C1917" text-anchor="middle">4</text>`);
-          svgParts.push(`<text x="${staffLeft + 56}" y="${yTop + 42}" font-size="22" font-weight="700" font-family="Georgia, serif" fill="#1C1917" text-anchor="middle">4</text>`);
-          contentStartX = staffLeft + 76;
-        }
-
-        const totalMeasuresWidth = staffRight - contentStartX;
-        const measureWidth = totalMeasuresWidth / 4;
-
-        // 4. Draw 4 Measures in this system
-        for (let m = 0; m < 4; m++) {
-          const mIdx = sys * 4 + m;
-          const measure = exercise.measures[mIdx];
-          const measureNum = exercise.startMeasure + mIdx;
-          const mx = contentStartX + m * measureWidth;
-          const mRight = mx + measureWidth;
-
-          // Measure number (top left of measure)
-          svgParts.push(`<text x="${mx + 6}" y="${yTop - 32}" font-size="11" font-weight="600" fill="#78716C">${measureNum}</text>`);
-
-          // Chord Symbol (centered-left above measure)
-          svgParts.push(`<text x="${mx + 26}" y="${yTop - 30}" font-size="15" font-weight="700" font-family="'Noto Sans TC', sans-serif" fill="#B45309">${measure.chord}</text>`);
-
-          // Barlines
-          if (mIdx === 7) {
-            // Final double barline
-            svgParts.push(`<line x1="${mRight - 6}" y1="${yTop}" x2="${mRight - 6}" y2="${yTop + 4 * lineSpacing}" stroke="#1C1917" stroke-width="1.4" />`);
-            svgParts.push(`<line x1="${mRight}" y1="${yTop}" x2="${mRight}" y2="${yTop + 4 * lineSpacing}" stroke="#1C1917" stroke-width="4" />`);
-          } else {
-            svgParts.push(`<line x1="${mRight}" y1="${yTop}" x2="${mRight}" y2="${yTop + 4 * lineSpacing}" stroke="#292524" stroke-width="1.2" />`);
-          }
-
-          // Compute X coordinates for each note based on beat position
-          const padLeft = 22;
-          const padRight = 18;
-          const usableW = measureWidth - padLeft - padRight;
-          let beatCursor = 0;
-          const notePositions = measure.notes.map((n, localIdx) => {
-            const parsed = parsePitch(n.p);
-            const x = mx + padLeft + (beatCursor / 4) * usableW + (n.d === 4 ? usableW * 0.15 : 0);
-            const y = yTop + (topDiatonic - parsed.diatonic) * halfStep;
-            const item = {
-              ...n,
-              ...parsed,
-              x,
-              y,
-              beatStart: beatCursor,
-              globalIdx: globalNoteIndex++
-            };
-            beatCursor += n.d;
-            return item;
-          });
-
-          // Identify Beam Groups (eighth notes grouped by half-measure: beats 0–2 and beats 2–4)
-          const beamGroups = [];
-          let currentGroup = [];
-          let currentHalf = -1;
-
-          notePositions.forEach((np) => {
-            const half = np.beatStart < 2 ? 0 : 1;
-            if (np.d === 0.5) {
-              if (currentGroup.length === 0 || half === currentHalf) {
-                currentGroup.push(np);
-                currentHalf = half;
-              } else {
-                if (currentGroup.length >= 2) beamGroups.push(currentGroup);
-                currentGroup = [np];
-                currentHalf = half;
-              }
-            } else {
-              if (currentGroup.length >= 2) beamGroups.push(currentGroup);
-              currentGroup = [];
-              currentHalf = -1;
-            }
-          });
-          if (currentGroup.length >= 2) beamGroups.push(currentGroup);
-
-          const beamedSet = new Set();
-          beamGroups.forEach(group => group.forEach(np => beamedSet.add(np.globalIdx)));
-
-          // Pre-calculate stem direction & beam Y for each beam group
-          const groupStemInfo = new Map();
-          beamGroups.forEach(group => {
-            const avgDiatonic = group.reduce((sum, n) => sum + n.diatonic, 0) / group.length;
-            const stemDir = avgDiatonic >= middleDiatonic ? 'down' : 'up';
-            const stemLen = 34;
-            let beamY;
-            if (stemDir === 'up') {
-              const minY = Math.min(...group.map(n => n.y));
-              beamY = minY - stemLen;
-            } else {
-              const maxY = Math.max(...group.map(n => n.y));
-              beamY = maxY + stemLen;
-            }
-            group.forEach(n => groupStemInfo.set(n.globalIdx, { stemDir, beamY }));
-          });
-
-          // Track accidental state within measure (e.g. G#3 or G#5)
-          const activeAccidentals = {};
-
-          // 5. Render each note
-          notePositions.forEach((np) => {
-            const noteId = `${exercise.id}-note-${np.globalIdx}`;
-            svgParts.push(`<g id="${noteId}" class="note-group" data-ex="${exercise.id}" data-midi="${np.midi}" data-pitch="${np.p}">`);
-
-            // Ledger Lines
-            if (np.diatonic >= topDiatonic + 2) {
-              for (let ld = topDiatonic + 2; ld <= np.diatonic; ld += 2) {
-                const ly = yTop + (topDiatonic - ld) * halfStep;
-                svgParts.push(`<line x1="${np.x - 10}" y1="${ly}" x2="${np.x + 10}" y2="${ly}" stroke="#292524" stroke-width="1.2" />`);
-              }
-            }
-            if (np.diatonic <= bottomDiatonic - 2) {
-              for (let ld = bottomDiatonic - 2; ld >= np.diatonic; ld -= 2) {
-                const ly = yTop + (topDiatonic - ld) * halfStep;
-                svgParts.push(`<line x1="${np.x - 10}" y1="${ly}" x2="${np.x + 10}" y2="${ly}" stroke="#292524" stroke-width="1.2" />`);
-              }
-            }
-
-            // Sharp Accidental (#)
-            const pitchKey = `${np.letter}${np.octave}`;
-            if (np.acc === '#' && activeAccidentals[pitchKey] !== '#') {
-              activeAccidentals[pitchKey] = '#';
-              svgParts.push(`<text class="note-accidental" x="${np.x - 14}" y="${np.y + 5}" font-size="16" font-weight="700" font-family="Georgia, serif" fill="#1C1917">♯</text>`);
-            }
-
-            // Notehead
-            const isHollow = np.d === 4 || np.d === 2;
-            const rx = np.d === 4 ? 7.2 : 6.2;
-            const ry = np.d === 4 ? 4.8 : 4.4;
-            const rot = np.d === 4 ? 0 : -20;
-
-            if (isHollow) {
-              svgParts.push(`<ellipse class="notehead" cx="${np.x}" cy="${np.y}" rx="${rx}" ry="${ry}" transform="rotate(${rot} ${np.x} ${np.y})" fill="#FFFFFF" stroke="#1C1917" stroke-width="2" />`);
-            } else {
-              svgParts.push(`<ellipse class="notehead" cx="${np.x}" cy="${np.y}" rx="${rx}" ry="${ry}" transform="rotate(${rot} ${np.x} ${np.y})" fill="#1C1917" stroke="#1C1917" stroke-width="0.8" />`);
-            }
-
-            // Dotted note dot
-            if (np.d === 1.5) {
-              const dotY = (np.diatonic % 2 === 0) ? np.y - 3 : np.y;
-              svgParts.push(`<circle class="note-dot" cx="${np.x + 11}" cy="${dotY}" r="2.2" fill="#1C1917" />`);
-            }
-
-            // Stem & Flag (if not whole note)
-            let stemDir = np.diatonic >= middleDiatonic ? 'down' : 'up';
-            if (np.d < 4) {
-              let stemX, stemY1, stemY2;
-              if (groupStemInfo.has(np.globalIdx)) {
-                const info = groupStemInfo.get(np.globalIdx);
-                stemDir = info.stemDir;
-                stemX = stemDir === 'up' ? np.x + 5.6 : np.x - 5.6;
-                stemY1 = np.y;
-                stemY2 = info.beamY;
-              } else {
-                const stemLen = 34;
-                stemX = stemDir === 'up' ? np.x + 5.6 : np.x - 5.6;
-                stemY1 = np.y;
-                stemY2 = stemDir === 'up' ? np.y - stemLen : np.y + stemLen;
-              }
-              svgParts.push(`<line class="note-stem" x1="${stemX}" y1="${stemY1}" x2="${stemX}" y2="${stemY2}" stroke="#1C1917" stroke-width="1.5" />`);
-
-              // Standalone eighth note flag (e.g., final A5 in M9 of Ex4)
-              if (np.d === 0.5 && !beamedSet.has(np.globalIdx)) {
-                if (stemDir === 'up') {
-                  svgParts.push(`<path class="note-flag" d="M ${stemX} ${stemY2} C ${stemX + 8} ${stemY2 + 6}, ${stemX + 10} ${stemY2 + 16}, ${stemX + 3} ${stemY2 + 22}" fill="none" stroke="#1C1917" stroke-width="2" stroke-linecap="round" />`);
-                } else {
-                  svgParts.push(`<path class="note-flag" d="M ${stemX} ${stemY2} C ${stemX + 8} ${stemY2 - 6}, ${stemX + 10} ${stemY2 - 16}, ${stemX + 3} ${stemY2 - 22}" fill="none" stroke="#1C1917" stroke-width="2" stroke-linecap="round" />`);
-                }
-              }
-            }
-
-            // Fingering Number (1–5)
-            if (options.showFingering && np.f) {
-              const fingerY = Math.min(yTop - 13, np.y - 14);
-              svgParts.push(`<text class="note-finger" x="${np.x}" y="${fingerY}" font-size="11.5" font-weight="700" font-family="'Noto Sans TC', sans-serif" fill="#44403C" text-anchor="middle">${np.f}</text>`);
-            }
-
-            // Pitch Label (e.g., A2, E3, G#5)
-            if (options.showPitch) {
-              const pitchY = yTop + 4 * lineSpacing + 46;
-              svgParts.push(`<text class="note-pitch" x="${np.x}" y="${pitchY}" font-size="9.5" font-weight="500" font-family="'Noto Sans TC', sans-serif" fill="#78716C" text-anchor="middle">${np.p}</text>`);
-            }
-
-            svgParts.push(`</g>`);
-          });
-
-          // 6. Render Beams for Beam Groups
-          beamGroups.forEach(group => {
-            const first = group[0];
-            const last = group[group.length - 1];
-            const info = groupStemInfo.get(first.globalIdx);
-            const x1 = info.stemDir === 'up' ? first.x + 5.6 : first.x - 5.6;
-            const x2 = info.stemDir === 'up' ? last.x + 5.6 : last.x - 5.6;
-            const by = info.beamY;
-            svgParts.push(`<line x1="${x1 - 0.6}" y1="${by}" x2="${x2 + 0.6}" y2="${by}" stroke="#1C1917" stroke-width="4.5" stroke-linecap="butt" />`);
-          });
-        }
-      }
-
-      svgParts.push(`</svg>`);
-      return svgParts.join('');
+const NOTE_STEP = { C:0, D:1, E:2, F:3, G:4, A:5, B:6 };
+function noteToDiatonic(n) {
+  const m = n.match(/^([A-G])(#|b)?(\d)$/);
+  return parseInt(m[3], 10) * 7 + NOTE_STEP[m[1]];
+}
+function noteToY(n, clef, topY) {
+  // Treble top line F5 = 5*7+3 = 38; Bass top line A3 = 3*7+5 = 26
+  const ref = clef === 'treble' ? 38 : 26;
+  const diff = ref - noteToDiatonic(n);
+  return topY + diff * 5; // 10px per staff space
+}
+function renderLedgerLines(x, y, topY) {
+  let out = '';
+  const botY = topY + 40;
+  for (let ly = topY - 10; ly >= y - 1; ly -= 10) {
+    out += `<line x1="${x-9}" y1="${ly}" x2="${x+9}" y2="${ly}" stroke="#1E1B18" stroke-width="1.2"/>`;
+  }
+  for (let ly = botY + 10; ly <= y + 1; ly += 10) {
+    out += `<line x1="${x-9}" y1="${ly}" x2="${x+9}" y2="${ly}" stroke="#1E1B18" stroke-width="1.2"/>`;
+  }
+  return out;
+}
+function drawNote(x, y, noteObj, clef, topY, opts) {
+  const { showNames, showFingers, highlightMel, playId } = opts;
+  const isWhole = noteObj.d >= 4;
+  const isHalf = noteObj.d >= 2 && noteObj.d < 4;
+  const isDotted = Math.abs(noteObj.d - 1.5) < 0.01;
+  const isEighth = noteObj.d <= 0.5;
+  const color = (highlightMel && noteObj.mel) ? '#7C2332' : '#1E1B18';
+  const fill = (isWhole || isHalf) ? '#FFFDF9' : color;
+  let s = `<g class="note-hit" data-note="${noteObj.n}" data-pid="${playId || ''}" onclick="auditionNote('${noteObj.n}')">`;
+  s += renderLedgerLines(x, y, topY);
+  if (noteObj.n.includes('#')) {
+    s += `<text x="${x-15}" y="${y+4}" font-size="14" fill="${color}" font-weight="700">♯</text>`;
+  }
+  s += `<ellipse cx="${x}" cy="${y}" rx="5.6" ry="4.1" transform="rotate(-18 ${x} ${y})" fill="${fill}" stroke="${color}" stroke-width="1.6"/>`;
+  if (isDotted) {
+    s += `<circle cx="${x+9.5}" cy="${y-1}" r="2.1" fill="${color}"/>`;
+  }
+  if (!isWhole) {
+    const stemDown = y <= topY + 20;
+    const sx = stemDown ? x - 5 : x + 5;
+    const sy2 = stemDown ? y + 26 : y - 26;
+    s += `<line x1="${sx}" y1="${y}" x2="${sx}" y2="${sy2}" stroke="${color}" stroke-width="1.4"/>`;
+    if (isEighth && !opts.beamed) {
+      const fy = stemDown ? sy2 - 8 : sy2 + 8;
+      s += `<path d="M ${sx} ${sy2} Q ${sx+9} ${fy} ${sx+4} ${stemDown ? sy2-15 : sy2+15}" fill="none" stroke="${color}" stroke-width="1.5"/>`;
     }
+  }
+  if (showFingers && noteObj.f) {
+    const fy = clef === 'treble' ? topY - 26 : topY + 62;
+    s += `<text x="${x}" y="${fy}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B47B38">${noteObj.f}</text>`;
+  }
+  if (showNames) {
+    const ny = clef === 'treble' ? topY - 14 : topY + 74;
+    s += `<text x="${x}" y="${ny}" text-anchor="middle" font-size="9.5" fill="#5C5349">${noteObj.n.replace(/\d/,'')}</text>`;
+  }
+  s += `</g>`;
+  return s;
+}
+function auditionNote(n) {
+  PianoEngine.ensureReady().then(() => PianoEngine.playNote(n, 0.8, Tone.now(), 0.8));
+}
 
-    /**
-     * ============================================================================
-     * 4. REAL CONCERT GRAND PIANO AUDIO ENGINE (Salamander Samples + Hall Reverb)
-     * ============================================================================
-     */
-    const pianoEngine = {
-      sampler: null,
-      reverb: null,
-      eq: null,
-      limiter: null,
-      loaded: false,
-      fallbackMode: false,
-      reverbWet: 0.28,
 
-      init() {
-        try {
-          if (typeof Tone === 'undefined') {
-            this.activateFallback('Tone.js 未載入，改用內建溫暖原聲鋼琴建模');
-            return;
-          }
+const STAGES = [
+  { title: "第 1–2 小時｜左手低音骨架（根音與五度）", clef: "bass", key: "lh_skel",
+     tip: "朗朗大師課提點：先只彈 5 指（根音）與 2 指（五度）二分音符，建立 Am → Dm → G → C → F → Dm → E → Am 的鍵盤空間地圖，手腕保持水平放鬆。" },
+  { title: "第 3–4 小時｜左手原譜伴奏（完整 1-5-8 音型）", clef: "bass", key: "lh_full",
+     tip: "手腕滾動（Wrist Rotation）：彈 5 指時微向左傾，滾向 2 指，最後以 1 指自然收在八度二分音符上，像海浪一樣流暢不僵硬。" },
+  { title: "第 5–6 小時｜右手旋律骨架（歌唱主旋律線）", clef: "treble", key: "rh_skel",
+     tip: "抽離反覆的低音持續音，先專心聽見右手高音區的歌唱線條！注意第 7 小節的 G♯5 是本曲最迷人的導音張力。" },
+  { title: "第 7–8 小時｜右手完整原譜（Variation #2）", clef: "treble", key: "rh_full",
+     tip: "觸鍵秘訣：大拇指（1 指）負責輕巧點綴下方的持續音，2–5 指稍微加深重量唱出上方旋律，手腕像畫小圓一樣柔軟帶動。" }
+];
 
-          this.limiter = new Tone.Limiter(-2).toDestination();
-          this.reverb = new Tone.Reverb({
-            decay: 2.5,
-            preDelay: 0.02,
-            wet: this.reverbWet
-          }).connect(this.limiter);
+let currentTab = 0, bpm = 56, isPlaying = false, loopOn = false, metroOn = false;
+let showNames = true, showFingers = true;
+const CHECK_KEY = 'passacaglia_8h_checklist_v1';
 
-          // Warm Steinway-inspired EQ curve
-          this.eq = new Tone.EQ3({
-            low: 1.8,
-            mid: 0.8,
-            high: -2.2,
-            lowFrequency: 260,
-            highFrequency: 3200
-          }).connect(this.reverb);
-
-          // Real recorded Salamander Concert Grand Piano samples
-          this.sampler = new Tone.Sampler({
-            urls: {
-              A1: 'A1.mp3',
-              C2: 'C2.mp3',
-              'D#2': 'Ds2.mp3',
-              'F#2': 'Fs2.mp3',
-              A2: 'A2.mp3',
-              C3: 'C3.mp3',
-              'D#3': 'Ds3.mp3',
-              'F#3': 'Fs3.mp3',
-              A3: 'A3.mp3',
-              C4: 'C4.mp3',
-              'D#4': 'Ds4.mp3',
-              'F#4': 'Fs4.mp3',
-              A4: 'A4.mp3',
-              C5: 'C5.mp3',
-              'D#5': 'Ds5.mp3',
-              'F#5': 'Fs5.mp3',
-              A5: 'A5.mp3',
-              C6: 'C6.mp3'
-            },
-            release: 1.4,
-            baseUrl: 'https://tonejs.github.io/audio/salamander/',
-            onload: () => {
-              this.loaded = true;
-              this.fallbackMode = false;
-              this.updateBanner('ready');
-            },
-            onerror: () => {
-              this.activateFallback('目前處於離線或網路受限環境，已自動切換為溫暖原聲鋼琴建模');
-            }
-          }).connect(this.eq);
-
-          setTimeout(() => {
-            if (!this.loaded && !this.fallbackMode) {
-              this.activateFallback('取樣下載逾時，已啟用高階原聲鋼琴物理建模（仍可於背景繼續載入）');
-            }
-          }, 9000);
-        } catch (err) {
-          console.warn('Grand piano init error:', err);
-          this.activateFallback('已切換為內建溫暖原聲鋼琴建模');
-        }
-      },
-
-      activateFallback(msg) {
-        this.fallbackMode = true;
-        this.updateBanner('fallback', msg);
-      },
-
-      updateBanner(status, customMsg) {
-        const dot = document.getElementById('piano-status-dot');
-        const badge = document.getElementById('piano-status-badge');
-        const desc = document.getElementById('piano-status-desc');
-        if (!dot || !badge) return;
-
-        if (status === 'ready') {
-          dot.className = 'w-3 h-3 rounded-full bg-emerald-400 shrink-0';
-          badge.className = 'px-2 py-0.5 text-[10px] rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
-          badge.textContent = '✓ 真實三角鋼琴音色已就緒';
-          desc.textContent = 'Salamander Concert Grand Piano 真實錄音取樣已載入，搭配音樂廳自然殘響與延音踏板共鳴。';
-        } else if (status === 'fallback') {
-          dot.className = 'w-3 h-3 rounded-full bg-amber-400 shrink-0';
-          badge.className = 'px-2 py-0.5 text-[10px] rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40';
-          badge.textContent = '原聲鋼琴建模模式';
-          if (customMsg) desc.textContent = customMsg;
-        }
-      },
-
-      setReverb(pct) {
-        this.reverbWet = Math.max(0, Math.min(0.65, pct / 100));
-        if (this.reverb) {
-          this.reverb.wet.value = this.reverbWet;
-        }
-      },
-
-      async ensureStarted() {
-        if (typeof Tone !== 'undefined' && Tone.context.state !== 'running') {
-          await Tone.start();
-        }
-      },
-
-      playNote(pitchStr, durationSec = 0.8, velocity = 0.66, usePedal = true) {
-        if (this.loaded && this.sampler) {
-          try {
-            const effectiveDur = usePedal ? Math.max(durationSec * 2.2, 1.25) : Math.max(durationSec * 1.15, 0.35);
-            const safeVel = Math.max(0.15, Math.min(0.95, velocity));
-            this.sampler.triggerAttackRelease(pitchStr, effectiveDur, Tone.now(), safeVel);
-            return;
-          } catch (err) {
-            console.warn('Sampler trigger error:', err);
-          }
-        }
-        this.playWarmFallback(pitchStr, durationSec, velocity, usePedal);
-      },
-
-      releaseAll() {
-        try {
-          if (this.sampler) {
-            this.sampler.releaseAll();
-          }
-        } catch {
-          // ignore
-        }
-      },
-
-      playWarmFallback(pitchStr, durationSec, velocity, usePedal) {
-        try {
-          const ctx = (typeof Tone !== 'undefined' && Tone.context)
-            ? Tone.context.rawContext
-            : (window._fallbackAudioCtx || (window._fallbackAudioCtx = new (window.AudioContext || window.webkitAudioContext)()));
-          if (ctx.state === 'suspended') ctx.resume();
-
-          const now = ctx.currentTime;
-          const { midi } = parsePitch(pitchStr);
-          const freq = midiToFreq(midi);
-          const tail = usePedal ? Math.max(durationSec * 2.1, 1.5) : Math.max(durationSec + 0.45, 0.7);
-
-          const filter = ctx.createBiquadFilter();
-          filter.type = 'lowpass';
-          filter.frequency.setValueAtTime(Math.min(4800, freq * (3.2 + velocity * 3.8)), now);
-          filter.frequency.exponentialRampToValueAtTime(Math.max(420, freq * 1.6), now + tail * 0.65);
-          filter.Q.value = 0.7;
-
-          const env = ctx.createGain();
-          const peak = velocity * 0.36;
-          env.gain.setValueAtTime(0.0001, now);
-          env.gain.linearRampToValueAtTime(peak, now + 0.012);
-          env.gain.exponentialRampToValueAtTime(peak * 0.48, now + 0.28);
-          env.gain.exponentialRampToValueAtTime(0.0001, now + tail);
-
-          filter.connect(env).connect(ctx.destination);
-
-          [-2.5, 0, 2.5].forEach((cents, idx) => {
-            const osc = ctx.createOscillator();
-            osc.type = idx === 1 ? 'triangle' : 'sine';
-            osc.frequency.setValueAtTime(freq, now);
-            osc.detune.setValueAtTime(cents, now);
-            const g = ctx.createGain();
-            g.gain.value = idx === 1 ? 0.55 : 0.28;
-            osc.connect(g).connect(filter);
-            osc.start(now);
-            osc.stop(now + tail + 0.05);
-          });
-
-          [2, 3].forEach((mult, idx) => {
-            const osc = ctx.createOscillator();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(freq * mult, now);
-            const g = ctx.createGain();
-            g.gain.setValueAtTime(idx === 0 ? 0.2 : 0.08, now);
-            g.gain.exponentialRampToValueAtTime(0.001, now + tail * (idx === 0 ? 0.55 : 0.3));
-            osc.connect(g).connect(filter);
-            osc.start(now);
-            osc.stop(now + tail + 0.05);
-          });
-        } catch (err) {
-          console.warn('Warm fallback error:', err);
-        }
-      },
-
-      playMetronome(isDownbeat = false) {
-        try {
-          const ctx = (typeof Tone !== 'undefined' && Tone.context)
-            ? Tone.context.rawContext
-            : (window._fallbackAudioCtx || (window._fallbackAudioCtx = new (window.AudioContext || window.webkitAudioContext)()));
-          if (ctx.state === 'suspended') ctx.resume();
-
-          const now = ctx.currentTime;
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(isDownbeat ? 940 : 680, now);
-          gain.gain.setValueAtTime(isDownbeat ? 0.14 : 0.08, now);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.04);
-          osc.connect(gain).connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + 0.045);
-        } catch {
-          // ignore
-        }
-      }
-    };
-
-    /**
-     * ============================================================================
-     * 5. APPLICATION STATE & PLAYBACK ENGINE
-     * ============================================================================
-     */
-    const state = {
-      view: '0', // '0', '1', '2', '3', or 'all'
-      activeExerciseIndex: 0,
-      bpm: 60,
-      pedal: true,
-      metronome: true,
-      loop: true,
-      showFingering: true,
-      showPitch: true,
-      isPlaying: false,
-      isPaused: false,
-      currentNoteIdx: 0,
-      timeoutIds: [],
-    };
-
-    function getFlatEvents(exercise) {
-      const events = [];
+function buildSingleStaffSVG(stageIdx) {
+  const st = STAGES[stageIdx];
+  const W = 940, H = 290, mPerRow = 4, mW = 215, startX = 62;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+  for (let row = 0; row < 2; row++) {
+    const topY = row === 0 ? 52 : 185;
+    for (let i = 0; i < 5; i++) {
+      svg += `<line x1="20" y1="${topY + i*10}" x2="${W-16}" y2="${topY + i*10}" stroke="#2C2620" stroke-width="1.1"/>`;
+    }
+    svg += `<text x="24" y="${topY + (st.clef==='treble'?33:30)}" font-size="${st.clef==='treble'?44:34}" fill="#1E1B18">${st.clef==='treble'?'𝄞':'𝄢'}</text>`;
+    if (row === 0) {
+      svg += `<text x="50" y="${topY+17}" font-size="16" font-weight="700" fill="#1E1B18">4</text>`;
+      svg += `<text x="50" y="${topY+35}" font-size="16" font-weight="700" fill="#1E1B18">4</text>`;
+    }
+    for (let c = 0; c < mPerRow; c++) {
+      const m = SCORE.measures[row*4 + c];
+      const mx = startX + c * mW;
+      svg += `<line x1="${mx + mW}" y1="${topY}" x2="${mx + mW}" y2="${topY+40}" stroke="#1E1B18" stroke-width="${m.num===8?2.5:1.2}"/>`;
+      svg += `<text x="${mx + 8}" y="${topY - 36}" font-size="12" font-weight="700" fill="#7C2332">m.${m.num} ${m.chord}</text>`;
+      const notes = m[st.key];
       let beatAcc = 0;
-      let idx = 0;
-      exercise.measures.forEach((m) => {
-        m.notes.forEach((n) => {
-          const parsed = parsePitch(n.p);
-          events.push({
-            idx: idx++,
-            beatStart: beatAcc,
-            durationBeats: n.d,
-            midi: parsed.midi,
-            pitch: n.p,
-            elementId: `${exercise.id}-note-${idx - 1}`
-          });
-          beatAcc += n.d;
-        });
-      });
-      return { events, totalBeats: beatAcc };
-    }
-
-    function clearActiveHighlights() {
-      document.querySelectorAll('.note-group.active-note').forEach(el => {
-        el.classList.remove('active-note');
+      notes.forEach((nt, idx) => {
+        const nx = mx + 18 + (beatAcc / 4) * (mW - 26);
+        const ny = noteToY(nt.n, st.clef, topY);
+        svg += drawNote(nx, ny, nt, st.clef, topY, { showNames, showFingers, highlightMel: st.key==='rh_full' });
+        beatAcc += nt.d;
       });
     }
+  }
+  svg += `</svg>`;
+  return svg;
+}
 
-    function stopPlayback() {
-      state.timeoutIds.forEach(id => clearTimeout(id));
-      state.timeoutIds = [];
-      state.isPlaying = false;
-      state.isPaused = false;
-      state.currentNoteIdx = 0;
-      pianoEngine.releaseAll();
-      clearActiveHighlights();
-      updatePlaybackUI();
+function renderPanels() {
+  const container = document.getElementById('panelsContainer');
+  container.innerHTML = STAGES.map((st, idx) => `
+    <section class="stage-panel ${currentTab !== 4 && currentTab !== idx ? 'hidden' : ''}">
+      <h2 style="margin:0 0 6px;font-size:1.3rem;">${st.title}</h2>
+      <div class="tip-box">${st.tip}</div>
+      <div class="score-wrap">${buildSingleStaffSVG(idx)}</div>
+    </section>
+  `).join('');
+}
+
+function switchTab(idx) {
+  stopPlay();
+  currentTab = idx;
+  document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+  renderPanels();
+}
+function setBpm(v) { bpm = parseInt(v,10); document.getElementById('bpmSlider').value = bpm; document.getElementById('bpmVal').textContent = bpm; Tone.Transport.bpm.value = bpm; }
+function setRev(v) { document.getElementById('revVal').textContent = v + '%'; PianoEngine.setReverb(parseInt(v,10)); }
+function toggleLoop() { loopOn = !loopOn; const b = document.getElementById('loopBtn'); b.textContent = '🔁 循環：' + (loopOn?'開':'關'); b.classList.toggle('active', loopOn); }
+function toggleMetro() { metroOn = !metroOn; const b = document.getElementById('metroBtn'); b.textContent = '🥁 節拍器：' + (metroOn?'開':'關'); b.classList.toggle('active', metroOn); }
+function toggleSustain() { const b = document.getElementById('sustainBtn'); const on = !b.classList.contains('active'); b.classList.toggle('active', on); b.textContent = '🎹 延音踏板：' + (on?'開':'關'); PianoEngine.setSustain(on); }
+function toggleNames() { showNames = !showNames; const b = document.getElementById('nameBtn'); b.classList.toggle('active', showNames); b.textContent = '音名：' + (showNames?'開':'關'); renderPanels(); }
+function toggleFingers() { showFingers = !showFingers; const b = document.getElementById('fingerBtn'); b.classList.toggle('active', showFingers); b.textContent = '指法：' + (showFingers?'開':'關'); renderPanels(); }
+
+async function togglePlay() {
+  if (isPlaying) { stopPlay(); return; }
+  await PianoEngine.ensureReady();
+  const stageIdx = currentTab === 4 ? 3 : currentTab;
+  const st = STAGES[stageIdx];
+  Tone.Transport.cancel();
+  Tone.Transport.bpm.value = bpm;
+  const secPerBeat = 60 / bpm;
+  let totalBeats = 0;
+  SCORE.measures.forEach(m => {
+    for (let b = 0; b < 4; b++) {
+      const bt = totalBeats + b;
+      Tone.Transport.schedule(time => { if (metroOn) PianoEngine.playClick(b === 0, time); }, bt * secPerBeat);
     }
-
-    async function playExercise(exIndex, startFromIdx = 0) {
-      stopPlayback();
-      await pianoEngine.ensureStarted();
-
-      state.activeExerciseIndex = exIndex;
-      state.isPlaying = true;
-      state.isPaused = false;
-      updatePlaybackUI();
-
-      const exercise = EXERCISES[exIndex];
-      const { events, totalBeats } = getFlatEvents(exercise);
-      const secPerBeat = 60 / state.bpm;
-      const startBeat = events[startFromIdx] ? events[startFromIdx].beatStart : 0;
-
-      // Schedule Notes
-      for (let i = startFromIdx; i < events.length; i++) {
-        const ev = events[i];
-        const delayMs = (ev.beatStart - startBeat) * secPerBeat * 1000;
-        const durationSec = ev.durationBeats * secPerBeat;
-
-        const tid = setTimeout(() => {
-          if (!state.isPlaying) return;
-          state.currentNoteIdx = i;
-          clearActiveHighlights();
-          const el = document.getElementById(ev.elementId);
-          if (el) el.classList.add('active-note');
-          // Subtle human velocity variation on Concert Grand Piano
-          const vel = (ev.beatStart % 4 === 0 ? 0.72 : 0.62) + (Math.random() - 0.5) * 0.04;
-          pianoEngine.playNote(ev.pitch, durationSec, vel, state.pedal);
-        }, delayMs);
-        state.timeoutIds.push(tid);
-      }
-
-      // Schedule Metronome
-      if (state.metronome) {
-        const firstBeatInt = Math.ceil(startBeat);
-        for (let b = firstBeatInt; b < totalBeats; b++) {
-          const delayMs = (b - startBeat) * secPerBeat * 1000;
-          const tid = setTimeout(() => {
-            if (!state.isPlaying || !state.metronome) return;
-            pianoEngine.playMetronome(b % 4 === 0);
-          }, delayMs);
-          state.timeoutIds.push(tid);
-        }
-      }
-
-      // Schedule End / Loop
-      const totalDelayMs = (totalBeats - startBeat) * secPerBeat * 1000;
-      const endTid = setTimeout(() => {
-        if (!state.isPlaying) return;
-        if (state.loop) {
-          playExercise(exIndex, 0);
-        } else {
-          stopPlayback();
-        }
-      }, totalDelayMs + 40);
-      state.timeoutIds.push(endTid);
-    }
-
-    function togglePlayPause() {
-      if (state.isPlaying) {
-        // Pause
-        const pausedAt = state.currentNoteIdx;
-        state.timeoutIds.forEach(id => clearTimeout(id));
-        state.timeoutIds = [];
-        state.isPlaying = false;
-        state.isPaused = true;
-        state.currentNoteIdx = pausedAt;
-        updatePlaybackUI();
-      } else if (state.isPaused) {
-        // Resume
-        playExercise(state.activeExerciseIndex, state.currentNoteIdx);
-      } else {
-        // Start from beginning
-        const targetIdx = state.view === 'all' ? state.activeExerciseIndex : parseInt(state.view, 10);
-        playExercise(targetIdx, 0);
-      }
-    }
-
-    function updatePlaybackUI() {
-      const iconPlay = document.getElementById('icon-play');
-      const iconPause = document.getElementById('icon-pause');
-      const textPlayPause = document.getElementById('text-play-pause');
-      const status = document.getElementById('status-indicator');
-
-      if (state.isPlaying) {
-        iconPlay.classList.add('hidden');
-        iconPause.classList.remove('hidden');
-        textPlayPause.textContent = '暫停播放';
-        status.textContent = `正在播放：${EXERCISES[state.activeExerciseIndex].stageBadge}（${state.bpm} BPM）`;
-        status.classList.add('text-amberAccent');
-      } else if (state.isPaused) {
-        iconPlay.classList.remove('hidden');
-        iconPause.classList.add('hidden');
-        textPlayPause.textContent = '繼續播放';
-        status.textContent = `已暫停（${EXERCISES[state.activeExerciseIndex].stageBadge}）`;
-        status.classList.remove('text-amberAccent');
-      } else {
-        iconPlay.classList.remove('hidden');
-        iconPause.classList.add('hidden');
-        textPlayPause.textContent = '播放目前練習';
-        status.textContent = '點擊任意音符可單音試聽';
-        status.classList.remove('text-amberAccent');
-      }
-    }
-
-    /**
-     * ============================================================================
-     * 6. RENDERING UI CARDS & CHECKLIST
-     * ============================================================================
-     */
-    function renderSheets() {
-      const container = document.getElementById('sheets-container');
-      container.innerHTML = '';
-
-      EXERCISES.forEach((ex, index) => {
-        const isVisible = state.view === 'all' || parseInt(state.view, 10) === index;
-        const card = document.createElement('article');
-        card.className = `sheet-card bg-white border border-borderWarm rounded-2xl shadow-sm p-4 sm:p-6 transition ${isVisible ? '' : 'hidden print-show-all'}`;
-
-        const svgMarkup = renderSheetSVG(ex, {
-          showFingering: state.showFingering,
-          showPitch: state.showPitch
-        });
-
-        card.innerHTML = `
-          <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
-            <div>
-              <div class="flex items-center gap-2 mb-1">
-                <span class="px-2.5 py-0.5 rounded-md bg-amberSoft text-amberAccent text-xs font-bold">${ex.stageBadge}</span>
-                <span class="text-xs font-semibold text-muted">${ex.handLabel}</span>
-              </div>
-              <h2 class="font-serif text-lg sm:text-xl font-bold text-ink">${ex.title}</h2>
-            </div>
-            <button type="button" data-play-card="${index}" class="no-print inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-ivory hover:bg-amberSoft text-amberAccent border border-amber-200 text-xs sm:text-sm font-semibold transition active:scale-95">
-              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              <span>單段播放</span>
-            </button>
-          </div>
-
-          <!-- Responsive SVG Staff -->
-          <div class="w-full overflow-x-auto py-1">
-            ${svgMarkup}
-          </div>
-
-          <!-- Coaching Note -->
-          <div class="mt-3 pt-3 border-t border-borderWarm/80 flex items-start gap-2.5 bg-ivory/70 rounded-xl p-3">
-            <span class="shrink-0 inline-flex items-center justify-center w-6 h-6 rounded-full bg-amberAccent text-white text-xs font-bold mt-0.5">師</span>
-            <p class="text-xs sm:text-sm text-ink/90 leading-relaxed">
-              <strong class="text-amberAccent">大師提點：</strong>${ex.coachingNote}
-            </p>
-          </div>
-        `;
-
-        container.appendChild(card);
-      });
-
-      // Attach card play buttons
-      container.querySelectorAll('[data-play-card]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const idx = parseInt(btn.getAttribute('data-play-card'), 10);
-          playExercise(idx, 0);
-        });
-      });
-
-      // Attach individual note click-to-preview
-      container.querySelectorAll('.note-group').forEach(noteEl => {
-        noteEl.addEventListener('click', async () => {
-          await pianoEngine.ensureStarted();
-          const pitch = noteEl.getAttribute('data-pitch');
-          pianoEngine.playNote(pitch, 0.9, 0.68, state.pedal);
-          noteEl.classList.add('active-note');
-          setTimeout(() => noteEl.classList.remove('active-note'), 380);
-          document.getElementById('status-indicator').textContent = `三角鋼琴試音：${pitch}`;
-        });
-      });
-    }
-
-    /**
-     * ============================================================================
-     * 7. 8-HOUR PRACTICE CHECKLIST (16 x 25-min sessions, localStorage)
-     * ============================================================================
-     */
-    const STORAGE_KEY = 'passacaglia_8h_checklist_v1';
-    const CHECKLIST_STAGES = [
-      { title: '第 1–2 小時', sub: '左手低音骨架', sessions: [1, 2, 3, 4] },
-      { title: '第 3–4 小時', sub: '左手原譜分解和弦', sessions: [5, 6, 7, 8] },
-      { title: '第 5–6 小時', sub: '右手旋律骨架', sessions: [9, 10, 11, 12] },
-      { title: '第 7–8 小時', sub: '右手原譜完整主題', sessions: [13, 14, 15, 16] },
-    ];
-
-    function loadChecklist() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : {};
-      } catch {
-        return {};
-      }
-    }
-
-    function saveChecklist(data) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-      } catch {
-        // Ignore storage quota errors
-      }
-    }
-
-    function renderChecklist() {
-      const checkedMap = loadChecklist();
-      const grid = document.getElementById('checklist-grid');
-      grid.innerHTML = '';
-
-      let completedCount = 0;
-
-      CHECKLIST_STAGES.forEach(stage => {
-        const box = document.createElement('div');
-        box.className = 'bg-ivory/70 border border-borderWarm rounded-xl p-3.5';
-
-        let itemsHtml = '';
-        stage.sessions.forEach((sNum, idx) => {
-          const isChecked = !!checkedMap[sNum];
-          if (isChecked) completedCount++;
-          itemsHtml += `
-            <label class="flex items-center gap-2 py-1.5 px-2 rounded-lg hover:bg-white cursor-pointer transition text-xs sm:text-sm ${isChecked ? 'line-through text-muted' : 'text-ink'}">
-              <input type="checkbox" data-session="${sNum}" ${isChecked ? 'checked' : ''} class="w-4 h-4 rounded accent-amber-700" />
-              <span>第 ${sNum} 次（25 分鐘）</span>
-            </label>
-          `;
-        });
-
-        box.innerHTML = `
-          <div class="mb-2 pb-2 border-b border-borderWarm">
-            <div class="text-xs font-bold text-amberAccent">${stage.title}</div>
-            <div class="text-sm font-semibold text-ink">${stage.sub}</div>
-          </div>
-          <div class="space-y-0.5">${itemsHtml}</div>
-        `;
-        grid.appendChild(box);
-      });
-
-      // Update progress bar & text
-      const pct = Math.round((completedCount / 16) * 100);
-      const hours = (completedCount * 0.5).toFixed(1).replace('.0', '');
-      document.getElementById('checklist-progress-text').textContent = `已完成 ${completedCount} / 16 次（約 ${hours} 小時）`;
-      document.getElementById('checklist-progress-bar').style.width = `${pct}%`;
-
-      // Attach listeners
-      grid.querySelectorAll('input[data-session]').forEach(cb => {
-        cb.addEventListener('change', () => {
-          const sNum = cb.getAttribute('data-session');
-          const data = loadChecklist();
-          data[sNum] = cb.checked;
-          saveChecklist(data);
-          renderChecklist();
-        });
-      });
-    }
-
-    /**
-     * ============================================================================
-     * 8. EVENT LISTENERS & INITIALIZATION
-     * ============================================================================
-     */
-    function setBpm(newBpm) {
-      state.bpm = Math.max(50, Math.min(120, parseInt(newBpm, 10) || 60));
-      document.getElementById('bpm-slider').value = state.bpm;
-      document.getElementById('bpm-display').textContent = state.bpm;
-
-      document.querySelectorAll('.bpm-preset').forEach(btn => {
-        const val = parseInt(btn.getAttribute('data-bpm'), 10);
-        if (val === state.bpm) {
-          btn.className = 'bpm-preset px-2 py-1 text-xs rounded-lg font-medium bg-amberAccent text-white transition';
-        } else {
-          btn.className = 'bpm-preset px-2 py-1 text-xs rounded-lg font-medium bg-white border border-borderWarm text-muted hover:text-ink transition';
-        }
-      });
-
-      // If currently playing, restart smoothly from current note at new tempo
-      if (state.isPlaying) {
-        playExercise(state.activeExerciseIndex, state.currentNoteIdx);
-      }
-    }
-
-    function downloadStandaloneHTML() {
-      try {
-        stopPlayback();
-        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'passacaglia_hours_1_8.html';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        document.getElementById('status-indicator').textContent = '已觸發下載 passacaglia_hours_1_8.html！';
-      } catch (err) {
-        console.warn('Download error:', err);
-        document.getElementById('status-indicator').textContent = '下載失敗，請嘗試在畫面空白處按右鍵列印。';
-      }
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      pianoEngine.init();
-      renderSheets();
-      renderChecklist();
-
-      // Reverb Slider
-      document.getElementById('reverb-slider').addEventListener('input', (e) => {
-        const val = parseInt(e.target.value, 10);
-        document.getElementById('reverb-display').textContent = `${val}%`;
-        pianoEngine.setReverb(val);
-      });
-
-      // Play/Pause & Stop
-      document.getElementById('btn-play-pause').addEventListener('click', togglePlayPause);
-      document.getElementById('btn-stop').addEventListener('click', stopPlayback);
-
-      // BPM Slider & Presets
-      document.getElementById('bpm-slider').addEventListener('input', (e) => setBpm(e.target.value));
-      document.querySelectorAll('.bpm-preset').forEach(btn => {
-        btn.addEventListener('click', () => setBpm(btn.getAttribute('data-bpm')));
-      });
-
-      // Toggles
-      document.getElementById('toggle-pedal').addEventListener('change', (e) => {
-        state.pedal = e.target.checked;
-      });
-      document.getElementById('toggle-metronome').addEventListener('change', (e) => {
-        state.metronome = e.target.checked;
-      });
-      document.getElementById('toggle-loop').addEventListener('change', (e) => {
-        state.loop = e.target.checked;
-      });
-      document.getElementById('toggle-fingering').addEventListener('change', (e) => {
-        state.showFingering = e.target.checked;
-        renderSheets();
-      });
-      document.getElementById('toggle-pitch').addEventListener('change', (e) => {
-        state.showPitch = e.target.checked;
-        renderSheets();
-      });
-
-      // View Tabs
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const view = btn.getAttribute('data-view');
-          state.view = view;
-          if (view !== 'all') {
-            state.activeExerciseIndex = parseInt(view, 10);
-          }
-
-          document.querySelectorAll('.tab-btn').forEach(b => {
-            const isAll = b.getAttribute('data-view') === 'all';
-            if (b === btn) {
-              b.className = 'tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition bg-amberAccent text-white border-amberAccent shadow-sm';
-            } else if (isAll) {
-              b.className = 'tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition bg-amberSoft/70 text-amberAccent border-amber-300 hover:bg-amberSoft';
-            } else {
-              b.className = 'tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition bg-white text-muted border-borderWarm hover:border-amberAccent/50 hover:text-ink';
-            }
-          });
-
-          renderSheets();
-          updatePlaybackUI();
-        });
-      });
-
-      // Print Button
-      document.getElementById('btn-print').addEventListener('click', () => {
-        stopPlayback();
-        window.print();
-      });
-
-      // Download Standalone HTML Button
-      document.getElementById('btn-download-html').addEventListener('click', downloadStandaloneHTML);
-
-      // Reset Checklist
-      document.getElementById('btn-reset-checklist').addEventListener('click', () => {
-        saveChecklist({});
-        renderChecklist();
-      });
+    let offset = 0;
+    m[st.key].forEach(nt => {
+      const t = (totalBeats + offset) * secPerBeat;
+      const dur = nt.d * secPerBeat;
+      Tone.Transport.schedule(time => PianoEngine.playNote(nt.n, dur, time, nt.mel ? 0.85 : 0.65), t);
+      offset += nt.d;
     });
-  </script>
+    totalBeats += 4;
+  });
+  Tone.Transport.loop = loopOn;
+  Tone.Transport.loopEnd = totalBeats * secPerBeat;
+  if (!loopOn) Tone.Transport.schedule(() => stopPlay(), totalBeats * secPerBeat + 0.5);
+  Tone.Transport.start();
+  isPlaying = true;
+  document.getElementById('playBtn').textContent = '⏸ 暫停';
+}
+
+function stopPlay() {
+  Tone.Transport.stop();
+  Tone.Transport.cancel();
+  isPlaying = false;
+  document.getElementById('playBtn').textContent = '▶ 播放示範';
+}
+
+function initChecklist() {
+  let arr = [];
+  try { arr = JSON.parse(localStorage.getItem(CHECK_KEY) || '[]'); } catch { arr = []; }
+  while (arr.length < 16) arr.push(false);
+  const grid = document.getElementById('checkGrid');
+  function render() {
+    const done = arr.filter(Boolean).length;
+    document.getElementById('checkCount').textContent = `${done} / 16`;
+    document.getElementById('checkFill').style.width = Math.round((done/16)*100) + '%';
+    grid.innerHTML = arr.map((v, i) => `
+      <label class="check-item ${v?'done':''}">
+        <input type="checkbox" ${v?'checked':''} onchange="toggleCheck(${i})"> 第 ${i+1} 次
+      </label>
+    `).join('');
+  }
+  window.toggleCheck = (i) => { arr[i] = !arr[i]; localStorage.setItem(CHECK_KEY, JSON.stringify(arr)); render(); };
+  render();
+}
+
+PianoEngine.init();
+renderPanels();
+initChecklist();
+</script>
 </body>
 </html>
